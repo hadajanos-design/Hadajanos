@@ -7,6 +7,13 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("year", () => new Date().getFullYear());
   eleventyConfig.ignores.add("README.md");
 
+  eleventyConfig.addFilter("huDate", (d) =>
+    new Intl.DateTimeFormat("hu-HU", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(d)));
+  eleventyConfig.addFilter("excerpt", (html) => {
+    const t = String(html || "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+    return t.length > 170 ? t.slice(0, 170).replace(/\s+\S*$/, "") + "…" : t;
+  });
+
   // Képek automatikus kicsinyítése webp formátumra. Ha valami miatt nem sikerül, az eredeti kép marad.
   eleventyConfig.addNunjucksAsyncFilter("img", async function (src, width, callback) {
     if (!src) return callback(null, "");

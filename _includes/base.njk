@@ -21,6 +21,7 @@
     <a href="/#kepernyo">Képernyő</a>
     {% if site.gallery.show and site.gallery.items.length %}<a href="/#galeria">Galéria</a>{% endif %}
     <a href="/#iskola">Szinkroniskola</a>
+    {% if collections.hirek and collections.hirek.length %}<a href="/hirek/">Hírek</a>{% endif %}
     {% for p in collections.oldalak %}{% if p.data.menu %}<a href="{{ p.url }}">{{ p.data.title }}</a>{% endif %}{% endfor %}
     <a href="/#kapcsolat">Kapcsolat</a>
   </nav>

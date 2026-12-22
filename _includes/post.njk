@@ -1,0 +1,18 @@
+---
+layout: base.njk
+---
+<main id="top">
+  <section class="band page-hero">
+    <div class="wrap">
+      <p class="post-date"><a href="/hirek/">Hírek</a>, {{ page.date | huDate }}</p>
+      <h1>{{ title }}</h1>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap prose">
+      {% if image %}<img class="page-img" src="{{ image | img(1000) }}" alt="{{ title }}">{% endif %}
+      {{ content | safe }}
+      <a class="back" href="/hirek/">Vissza a hírekhez</a>
+    </div>
+  </section>
+</main>

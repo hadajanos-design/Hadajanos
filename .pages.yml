@@ -194,6 +194,27 @@ content:
     - name: agency
       label: Ügynökség (üresen hagyva nem látszik)
       type: string
+- name: hirek
+  label: Hírek
+  type: collection
+  path: hirek
+  format: yaml-frontmatter
+  fields:
+  - name: title
+    label: Főcím
+    type: string
+  - name: date
+    label: Dátum
+    type: date
+  - name: image
+    label: Kép
+    type: image
+  - name: lead
+    label: Rövid bevezető a listában (ha üres, a szöveg elejéből készül)
+    type: text
+  - name: body
+    label: A cikk szövege
+    type: rich-text
 - name: oldalak
   label: Saját oldalak
   type: collection

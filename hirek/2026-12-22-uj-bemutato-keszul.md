@@ -1,10 +1,9 @@
 ---
-title: Hirek
-menu: true
+title: Új bemutató készül
+date: 2026-12-22
 image: /img/_Y3A9183-K-1.jpg
+lead: ""
 ---
-ÚJ BEMUTATÓ KÉSZÜL
-
 Éppen próbáljuk ezt az új darabot Molnár Kristóf rendezésében. Én Schönbergert játszom benne. Elindultak a rendelkező próbák.
 
 A bemutató 2027 Január 21-én lesz.
