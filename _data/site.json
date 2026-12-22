@@ -13,7 +13,8 @@
       "A Színművészetin végeztem, később kulturális menedzser diplomát is szereztem. Húsz évig voltam a József Attila Színház színész-rendezője.",
       "Tizenöt éve működtetem független színházamat, amellyel felnőtt és gyerekelőadásokkal járjuk a kistelepüléseket. Az elsők között játszottunk jelnyelvi tolmácsolással kísért előadásokat.",
       "A Hadart szinkroniskolában a szinkronszínészet mesterségét tanítom, valódi stúdióban, valódi anyagokon."
-    ]
+    ],
+    "photo": ""
   },
   "theatre": {
     "intro": "Előadások, amelyekben játszom vagy amelyeket rendeztem.",
@@ -21,12 +22,14 @@
       {
         "title": "A Palacsintás király",
         "year": "100+ előadás",
-        "details": "Rendező, és én játszom a Varázslót"
+        "details": "Rendező, és én játszom a Varázslót",
+        "image": ""
       },
       {
         "title": "Attila Ravennában",
         "year": "2026",
-        "details": "Trigetius - római prefektus"
+        "details": "Trigetius - római prefektus",
+        "image": ""
       }
     ]
   },
@@ -63,7 +66,14 @@
     ],
     "tvTitle": "Panelhősök",
     "tvSubtitle": "Jocó szerepében",
-    "more": "Ide kerülhetnek a korábbi sorozat- és filmszerepeim is."
+    "more": "Ide kerülhetnek a korábbi sorozat- és filmszerepeim is.",
+    "image": ""
+  },
+  "gallery": {
+    "show": true,
+    "title": "Galéria",
+    "intro": "",
+    "items": []
   },
   "school": {
     "title": "Hadart szinkroniskola",
@@ -79,7 +89,8 @@
       "vezeti: Háda János",
       "ajándékba is megvehető"
     ],
-    "button": "Jelentkezem"
+    "button": "Jelentkezem",
+    "image": ""
   },
   "contact": {
     "intro": "Szereplési felkérés, rendezés, szinkron vagy jelentkezés a szinkroniskolába:",

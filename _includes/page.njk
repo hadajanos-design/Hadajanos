@@ -1,0 +1,15 @@
+---
+layout: base.njk
+---
+<main id="top">
+  <section class="band page-hero">
+    <div class="wrap"><h1>{{ title }}</h1></div>
+  </section>
+  <section class="band">
+    <div class="wrap prose">
+      {% if image %}<img class="page-img" src="{{ image | img(1400) }}" alt="{{ title }}">{% endif %}
+      {{ content | safe }}
+      <a class="back" href="/">Vissza a főoldalra</a>
+    </div>
+  </section>
+</main>

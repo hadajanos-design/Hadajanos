@@ -1,0 +1,125 @@
+/*
+VOICE: egy színész névjegye: magabiztos, meleg, kevés szó, sok levegő.
+IDEA: a színházi plakát és a szinkronstúdió találkozása: nagy fanév-betűk, alattuk a hangsáv.
+PICTURE: reflektorfény-kúp a portré helyén, alul élő hullámforma-csík, ami a hanghoz és a szinkronhoz köt.
+COLOUR and TYPE: mély bordó függöny-szín, tört fehér, égszínkék "felvétel" kiemelés; Big Shoulders Display + Figtree.
+LAYOUT: első képernyő teljes bordó plakát; utána fehér sávok a négy terület szerint, a végén bordó kapcsolat.
+*/
+:root{color-scheme:light dark;
+  --curtain:#5c0e1c;--curtain-deep:#3f0812;--paper:light-dark(#fbf7f4,#1d1416);--ink:light-dark(#22161a,#f3e9e6);
+  --muted:light-dark(#6f5c61,#c2aeb2);--line:light-dark(#e7dcd8,#3a2a2e);--sky:#8fcbff;--white:#fbf7f4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,18px)}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,52px);font-weight:800;margin-bottom:18px}
+h3{font-size:26px;font-weight:800}
+p{margin:0 0 14px;max-width:62ch}
+
+/* fejléc */
+header{position:sticky;top:0;z-index:10;background:var(--curtain-deep);color:var(--white)}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,18px);max-width:1240px;margin:0 auto}
+.logo{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:24px;text-decoration:none;margin-right:auto;letter-spacing:.01em}
+.nav a:not(.logo){text-decoration:none;font-size:15px;padding:10px 0;opacity:.85}
+.nav a:hover,.nav a:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:5px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:3px}
+
+/* plakát */
+.hero{background:radial-gradient(120% 90% at 78% 10%,#7d1729 0%,var(--curtain) 45%,var(--curtain-deep) 100%);color:var(--white);padding:clamp(36px,6vw,80px) max(5vw,18px) 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:end;max-width:1240px;margin:0 auto}
+.name{font-size:clamp(76px,13vw,184px);font-weight:900;line-height:.86;letter-spacing:-.01em;text-transform:uppercase}
+.role{font-family:"Big Shoulders Display",sans-serif;font-size:clamp(26px,3vw,36px);font-weight:500;margin:18px 0 26px;color:#f1d9dc}
+.now{display:flex;gap:14px;align-items:flex-start;background:rgba(0,0,0,.22);border-left:4px solid var(--sky);padding:16px 18px;max-width:520px;margin-bottom:clamp(28px,5vw,56px)}
+.rec{flex:none;width:12px;height:12px;border-radius:50%;background:var(--sky);margin-top:7px;box-shadow:0 0 0 0 rgba(143,203,255,.7);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(143,203,255,0)}100%{box-shadow:0 0 0 0 rgba(143,203,255,0)}}
+.now p{margin:0;font-size:16px}.now strong{display:block;font-size:19px}
+.stage{position:relative;aspect-ratio:4/5;align-self:stretch;max-height:640px;min-height:420px}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.portrait{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:96%;width:auto;max-width:none;-webkit-mask-image:linear-gradient(to bottom,#000 82%,transparent 100%);mask-image:linear-gradient(to bottom,#000 82%,transparent 100%)}
+.wave{display:block;width:100%;height:84px;margin-top:-1px}
+
+/* területek */
+.areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.areas a{display:block;padding:22px 20px 24px;text-decoration:none;border-right:1px solid var(--line)}
+.areas a:last-child{border-right:0}
+.areas a:hover h3,.areas a:focus-visible h3{color:var(--curtain)}
+:root[data-theme=dark] .areas a:hover h3{color:var(--sky)}
+.areas span{color:var(--muted);font-size:15px}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px)}
+.lead{font-size:clamp(22px,2.4vw,28px);line-height:1.35;font-weight:500}
+
+/* listák */
+.split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:start}
+.list{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.list b{font-size:19px}.list span{color:var(--muted);font-size:15px}
+.list time{grid-row:span 2;align-self:center;font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:24px;white-space:nowrap}
+.sample{font-size:13px;color:var(--muted);margin-top:12px}
+.alt{background:light-dark(#f3ebe7,#251a1d)}
+
+/* képernyő */
+.screen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.tv{background:#14090c;border-radius:14px;padding:14px;box-shadow:0 18px 40px rgba(60,10,20,.25)}
+.tv-inner{aspect-ratio:16/9;border-radius:6px;background:linear-gradient(160deg,#7d1729,#2a0910);display:grid;place-items:center;color:var(--white);text-align:center;padding:20px}
+.tv-inner b{font-family:"Big Shoulders Display",sans-serif;font-size:clamp(40px,5vw,64px);font-weight:900;line-height:1;display:block}
+.tv-inner span{font-size:15px;opacity:.85}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin:6px 0 18px;padding:0;list-style:none}
+.facts li{font-size:15px;color:var(--muted)}.facts b{display:block;color:var(--ink);font-size:18px}
+
+/* iskola */
+.school{background:var(--curtain);color:var(--white)}
+.school .split{align-items:center}
+.ws{background:var(--white);color:#22161a;padding:26px;border-radius:4px}
+.ws time{font-family:"Big Shoulders Display",sans-serif;font-weight:900;font-size:clamp(48px,6vw,72px);line-height:1;color:var(--curtain);display:block}
+.ws ul{margin:10px 0 18px;padding-left:20px}
+.btn{display:inline-block;background:var(--curtain);color:var(--white);text-decoration:none;font-weight:700;padding:13px 22px;border-radius:3px;min-height:44px}
+.btn.light{background:var(--white);color:var(--curtain)}
+.btn:hover{filter:brightness(1.12)}
+
+/* kapcsolat */
+.contact{background:var(--curtain-deep);color:var(--white)}
+.contact .split{align-items:end}
+.contact h2{font-size:clamp(48px,7vw,88px);font-weight:900}
+.mail{font-family:"Big Shoulders Display",sans-serif;font-size:clamp(28px,4vw,44px);font-weight:800;text-decoration:none;border-bottom:3px solid var(--sky);overflow-wrap:anywhere}
+.contact dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin:24px 0 0}
+.contact dt{color:#e0bfc4}.contact dd{margin:0}
+footer{background:var(--curtain-deep);color:#d9b9be;font-size:14px;padding:18px max(5vw,18px) 28px;border-top:1px solid rgba(255,255,255,.12)}
+
+@media(max-width:900px){.areas{grid-template-columns:repeat(2,minmax(0,1fr))}.areas a:nth-child(2){border-right:0}.areas a:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:760px){
+  .hero-grid,.intro,.split,.screen{grid-template-columns:minmax(0,1fr)}
+  .stage{max-height:none;min-height:0;order:-1;aspect-ratio:3/4;width:min(100%,360px);justify-self:center}
+  .nav{gap:2px 16px}.nav a:not(.logo){font-size:14px;padding:6px 0}
+}
+@media(max-width:480px){.areas{grid-template-columns:minmax(0,1fr)}.areas a{border-right:0;border-bottom:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rec{animation:none}}
+
+/* képek, galéria, aloldalak */
+.about-photo{width:100%;border-radius:4px;margin-bottom:22px;display:block}
+.list li.has-img{grid-template-columns:96px minmax(0,1fr) auto}
+.list li.has-img .thumb{grid-row:span 2;width:96px;height:72px;object-fit:cover;object-position:center 25%;border-radius:3px;align-self:center}
+.tv-inner.photo{padding:0;overflow:hidden}.tv-inner.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.ws-img{width:100%;border-radius:3px;margin-bottom:16px;display:block}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:8px}
+.gallery button{all:unset;cursor:zoom-in;display:block;border-radius:4px;overflow:hidden;position:relative;aspect-ratio:4/3;background:var(--line)}
+.gallery button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.gallery button:hover img{transform:scale(1.03)}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;font-size:14px;color:#fff;background:linear-gradient(transparent,rgba(30,4,10,.8))}
+dialog.lightbox{border:0;padding:0;background:transparent;max-width:min(94vw,1400px);max-height:92vh}
+dialog.lightbox::backdrop{background:rgba(20,3,8,.88)}
+dialog.lightbox img{max-width:100%;max-height:84vh;display:block;margin:0 auto;border-radius:3px}
+dialog.lightbox p{color:#fff;text-align:center;margin:10px auto 0}
+dialog.lightbox .close{position:fixed;top:14px;right:18px;background:var(--white);color:var(--curtain);border:0;border-radius:50%;width:44px;height:44px;font-size:24px;cursor:pointer}
+.page-hero{background:var(--curtain);color:var(--white)}
+.page-hero h1{font-size:clamp(44px,7vw,84px);font-weight:900}
+.prose{max-width:720px}.prose h2{font-size:34px;margin:36px 0 12px}.prose h3{margin:28px 0 10px}
+.prose img{max-width:100%;height:auto;border-radius:4px;margin:12px 0}
+.prose a{color:var(--curtain)}:root[data-theme=dark] .prose a{color:var(--sky)}
+.page-img{width:100%;max-height:520px;object-fit:cover;border-radius:4px;margin-bottom:28px;display:block}
+.back{display:inline-block;margin-top:28px;font-weight:700}
+@media(max-width:600px){.list li.has-img{grid-template-columns:64px minmax(0,1fr) auto}.list li.has-img .thumb{width:64px;height:64px}}

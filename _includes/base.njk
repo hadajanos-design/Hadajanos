@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title %}{{ title }} | {% endif %}{{ site.name }}</title>
+<meta name="description" content="{{ site.name }} színész és rendező. Színház, szinkron, televízió és a Hadart szinkroniskola.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;800;900&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header>
+  <nav class="nav" aria-label="Fő menü">
+    <a class="logo" href="/">{{ site.name }}</a>
+    <a href="/#rolam">Rólam</a>
+    <a href="/#szinhaz">Színház</a>
+    <a href="/#szinkron">Szinkron</a>
+    <a href="/#kepernyo">Képernyő</a>
+    {% if site.gallery.show and site.gallery.items.length %}<a href="/#galeria">Galéria</a>{% endif %}
+    <a href="/#iskola">Szinkroniskola</a>
+    {% for p in collections.oldalak %}{% if p.data.menu %}<a href="{{ p.url }}">{{ p.data.title }}</a>{% endif %}{% endfor %}
+    <a href="/#kapcsolat">Kapcsolat</a>
+  </nav>
+</header>
+
+{{ content | safe }}
+
+<footer><div class="wrap">© {{ "now" | year }} {{ site.name }}, hadajanos.hu</div></footer>
+
+<dialog class="lightbox" id="lightbox"><button class="close" aria-label="Bezárás">×</button><img alt=""><p></p></dialog>
+
+<script>
+{
+  const p = document.getElementById('wavePath');
+  if (p) {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let t = 0;
+  const draw = () => {
+    let d = 'M0 42';
+    for (let x = 0; x <= 1200; x += 6) {
+      const env = Math.sin(x / 1200 * Math.PI);
+      const y = 42 + env * (Math.sin(x * 0.045 + t) * 16 + Math.sin(x * 0.11 - t * 1.7) * 9 + Math.sin(x * 0.013 + t * .5) * 8);
+      d += ' L' + x + ' ' + y.toFixed(1);
+    }
+    p.setAttribute('d', d);
+    t += 0.04;
+    if (!still) requestAnimationFrame(draw);
+  };
+  draw();
+}
+  const lb = document.getElementById('lightbox');
+  document.querySelectorAll('[data-full]').forEach(b => b.addEventListener('click', () => {
+    lb.querySelector('img').src = b.dataset.full;
+    lb.querySelector('img').alt = b.dataset.caption || '';
+    lb.querySelector('p').textContent = b.dataset.caption || '';
+    lb.showModal();
+  }));
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('close')) lb.close(); });
+}
+</script>
+</body>
+</html>
