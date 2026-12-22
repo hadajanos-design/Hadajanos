@@ -120,6 +120,8 @@ dialog.lightbox .close{position:fixed;top:14px;right:18px;background:var(--white
 .prose{max-width:720px}.prose h2{font-size:34px;margin:36px 0 12px}.prose h3{margin:28px 0 10px}
 .prose img{max-width:100%;height:auto;border-radius:4px;margin:12px 0}
 .prose a{color:var(--curtain)}:root[data-theme=dark] .prose a{color:var(--sky)}
-.page-img{width:100%;max-height:520px;object-fit:cover;border-radius:4px;margin-bottom:28px;display:block}
+.page-img{float:right;width:min(42%,380px);height:auto;border-radius:4px;margin:6px 0 20px 32px;display:block}
+.prose::after{content:"";display:block;clear:both}
+.back{clear:both;display:table}
 .back{display:inline-block;margin-top:28px;font-weight:700}
-@media(max-width:600px){.list li.has-img{grid-template-columns:64px minmax(0,1fr) auto}.list li.has-img .thumb{width:64px;height:64px}}
+@media(max-width:600px){.page-img{float:none;width:auto;max-width:100%;max-height:460px;margin:0 auto 24px}.list li.has-img{grid-template-columns:64px minmax(0,1fr) auto}.list li.has-img .thumb{width:64px;height:64px}}
