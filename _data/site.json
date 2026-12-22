@@ -1,0 +1,66 @@
+{
+  "name": "Háda János",
+  "role": "Színész és rendező",
+  "portrait": "img/hada-janos.webp",
+  "now": {
+    "show": true,
+    "title": "Most forgatom: Panelhősök, RTL",
+    "text": "Szabó József, azaz Jocó szerepében az RTL új teleregényében."
+  },
+  "about": {
+    "lead": "Színész és rendező vagyok. Játszom színpadon, kamera előtt és a szinkronstúdió mikrofonja előtt, és tanítom is, amit ezekből megtanultam.",
+    "paragraphs": [
+      "A Színművészetin végeztem, később kulturális menedzser diplomát is szereztem. Húsz évig voltam a József Attila Színház színész-rendezője.",
+      "Tizenöt éve működtetem független színházamat, amellyel gyerekelőadásokkal járjuk a kistelepüléseket. Az elsők között játszottunk jelnyelvi tolmácsolással kísért előadásokat.",
+      "A Hadart szinkroniskolában a szinkronszínészet mesterségét tanítom, valódi stúdióban, valódi anyagokon."
+    ]
+  },
+  "theatre": {
+    "intro": "Előadások, amelyekben játszom vagy amelyeket rendeztem.",
+    "items": [
+      { "title": "A Palacsintás király", "year": "100+ előadás", "details": "Rendező, és én játszom a Varázslót" },
+      { "title": "József Attila Színház", "year": "20 év", "details": "Színész és rendező" },
+      { "title": "Gyerekelőadások kistelepüléseken", "year": "15 év", "details": "Saját független színházam, jelnyelvi tolmácsolással is" }
+    ]
+  },
+  "dubbing": {
+    "intro": "Filmek, sorozatok és animációk, amelyekben a magyar hangot adom.",
+    "items": [
+      { "title": "Film vagy sorozat címe", "year": "2026", "details": "Szereplő neve, eredeti színész" },
+      { "title": "Film vagy sorozat címe", "year": "2025", "details": "Szereplő neve, eredeti színész" }
+    ]
+  },
+  "screen": {
+    "intro": "Jelenleg az RTL Panelhősök című teleregényében forgatok, Szabó József, azaz Jocó szerepében.",
+    "facts": [
+      { "value": "Panelhősök", "label": "sorozat" },
+      { "value": "RTL", "label": "csatorna" },
+      { "value": "Szabó József (Jocó)", "label": "szerep" }
+    ],
+    "tvTitle": "Panelhősök",
+    "tvSubtitle": "Jocó szerepében",
+    "more": "Ide kerülhetnek a korábbi sorozat- és filmszerepeim is."
+  },
+  "school": {
+    "title": "Hadart szinkroniskola",
+    "text": "A szinkroniskolámban azoknak tanítom a szinkronszínészetet, akik komolyan érdeklődnek iránta: hogyan dolgozz a mikrofon előtt, hogyan kövesd a képet és a szájmozgást, és hogyan maradj közben színész.",
+    "button": "Érdekel a képzés"
+  },
+  "workshop": {
+    "show": true,
+    "label": "Következő workshop",
+    "date": "Január 9.",
+    "points": [
+      "szinkronworkshop valódi stúdióban",
+      "vezeti: Háda János",
+      "ajándékba is megvehető"
+    ],
+    "button": "Jelentkezem"
+  },
+  "contact": {
+    "intro": "Szereplési felkérés, rendezés, szinkron vagy jelentkezés a szinkroniskolába:",
+    "email": "info@hadajanos.hu",
+    "phone": "",
+    "agency": ""
+  }
+}

@@ -1,0 +1,97 @@
+media:
+  input: img
+  output: img
+
+content:
+  - name: site
+    label: Honlap szövegei
+    type: file
+    path: _data/site.json
+    fields:
+      - name: name
+        label: Név
+        type: string
+      - name: role
+        label: Foglalkozás (a név alatt)
+        type: string
+      - name: portrait
+        label: Portréfotó
+        type: image
+      - name: now
+        label: Kiemelés a név alatt (most forgatom)
+        type: object
+        fields:
+          - { name: show, label: Látszódjon, type: boolean }
+          - { name: title, label: Cím, type: string }
+          - { name: text, label: Szöveg, type: text }
+      - name: about
+        label: Rólam
+        type: object
+        fields:
+          - { name: lead, label: Bevezető mondat (nagy betűvel), type: text }
+          - { name: paragraphs, label: Bekezdések, type: text, list: true }
+      - name: theatre
+        label: Színház
+        type: object
+        fields:
+          - { name: intro, label: Bevezető, type: text }
+          - name: items
+            label: Előadások
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Cím, type: string }
+              - { name: year, label: Év (jobb oldalt), type: string }
+              - { name: details, label: "Színház, szerep", type: string }
+      - name: dubbing
+        label: Szinkron
+        type: object
+        fields:
+          - { name: intro, label: Bevezető, type: text }
+          - name: items
+            label: Szinkronszerepek
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Film vagy sorozat, type: string }
+              - { name: year, label: Év, type: string }
+              - { name: details, label: "Szereplő, eredeti színész", type: string }
+      - name: screen
+        label: Képernyő
+        type: object
+        fields:
+          - { name: intro, label: Bevezető, type: text }
+          - name: facts
+            label: Adatok
+            type: object
+            list: true
+            fields:
+              - { name: value, label: Érték, type: string }
+              - { name: label, label: Felirat alatta, type: string }
+          - { name: tvTitle, label: Cím a tévé-képen, type: string }
+          - { name: tvSubtitle, label: Alcím a tévé-képen, type: string }
+          - { name: more, label: Kiegészítő szöveg, type: text }
+      - name: school
+        label: Szinkroniskola
+        type: object
+        fields:
+          - { name: title, label: Cím, type: string }
+          - { name: text, label: Szöveg, type: text }
+          - { name: button, label: Gomb felirata, type: string }
+      - name: workshop
+        label: Következő workshop
+        type: object
+        fields:
+          - { name: show, label: Látszódjon, type: boolean }
+          - { name: label, label: Felirat, type: string }
+          - { name: date, label: Dátum (ahogy megjelenik), type: string }
+          - { name: points, label: Pontok, type: string, list: true }
+          - { name: button, label: Gomb felirata, type: string }
+      - name: contact
+        label: Kapcsolat
+        type: object
+        fields:
+          - { name: intro, label: Bevezető, type: text }
+          - { name: email, label: E-mail, type: string }
+          - { name: phone, label: Telefon (üresen hagyva nem látszik), type: string }
+          - { name: agency, label: Ügynökség (üresen hagyva nem látszik), type: string }
