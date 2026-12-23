@@ -2,7 +2,7 @@
   "hidden": true,
   "name": "Háda János",
   "role": "Színész és rendező",
-  "portrait": "img/hada-janos.webp",
+  "portrait": "/img/hada-janos.webp",
   "now": {
     "show": true,
     "title": "Most futó sorozat: Panelhősök, RTL",
@@ -14,8 +14,7 @@
       "A Színművészetin végeztem, később kulturális menedzser diplomát is szereztem. Húsz évig voltam a József Attila Színház színész-rendezője.",
       "Tizenöt éve működtetem független színházamat, amellyel felnőtt és gyerekelőadásokkal járjuk a kistelepüléseket. Az elsők között játszottunk jelnyelvi tolmácsolással kísért előadásokat.",
       "A Hadart szinkroniskolában a szinkronszínészet mesterségét tanítom, valódi stúdióban, valódi anyagokon."
-    ],
-    "photo": ""
+    ]
   },
   "theatre": {
     "intro": "Előadások, amelyekben játszom vagy amelyeket rendeztem.",
@@ -23,28 +22,26 @@
       {
         "title": "A Palacsintás király",
         "year": "100+ előadás",
-        "details": "Rendező, és én játszom a Varázslót",
-        "image": ""
+        "details": "Rendező, és én játszom a Varázslót"
       },
       {
         "title": "Attila Ravennában",
         "year": "2026",
-        "details": "Trigetius - római prefektus",
-        "image": ""
+        "details": "Trigetius - római prefektus"
       }
     ]
   },
   "dubbing": {
-    "intro": "Filmek, sorozatok és animációk, amelyekben a magyar hangot adom.",
+    "intro": "Filmek, sorozatok és animációk, amelyekben a magyar hangot adom. Min éppen dolgozom.",
     "items": [
       {
-        "title": "Film vagy sorozat címe",
-        "year": "2026",
-        "details": "Szereplő neve, eredeti színész"
+        "title": "Simpson család",
+        "year": "A Masterfilm stúdióban készitjük még mindig.",
+        "details": "Én Homer vagyok, és az a hír járja, hogy jön a mozifilm belőlele. Rettenetesen várom, mert az már egy komolyabb dolog, mint a sorozat. Talán 2027 elején csináljuk. Hogy mikor kerül moziba, nem tudom még."
       },
       {
-        "title": "Film vagy sorozat címe",
-        "year": "2025",
+        "title": "Brown atya",
+        "year": "Ezt a sorozatot Haás Vander Péter barátomtól örököltem. Szó szerint. Hiszen itt hagyott minket. Bár ő csinálná még most is.",
         "details": "Szereplő neve, eredeti színész"
       }
     ]
@@ -67,14 +64,11 @@
     ],
     "tvTitle": "Panelhősök",
     "tvSubtitle": "Jocó szerepében",
-    "more": "Ide kerülhetnek a korábbi sorozat- és filmszerepeim is.",
-    "image": ""
+    "more": "Ide kerülhetnek a korábbi sorozat- és filmszerepeim is."
   },
   "gallery": {
     "show": true,
-    "title": "Galéria",
-    "intro": "",
-    "items": []
+    "title": "Galéria"
   },
   "school": {
     "title": "Hadart szinkroniskola",
@@ -90,8 +84,7 @@
       "vezeti: Háda János",
       "ajándékba is megvehető"
     ],
-    "button": "Jelentkezem",
-    "image": ""
+    "button": "Jelentkezem"
   },
   "contact": {
     "intro": "Szereplési felkérés, rendezés, szinkron vagy jelentkezés a szinkroniskolába:",
