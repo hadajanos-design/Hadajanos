@@ -21,17 +21,19 @@
     "groups": [
       {
         "name": "Hadart Színház",
-        "link": "",
-        "items": []
+        "items": [
+          {
+            "title": "OSCAR",
+            "year": "A kedvencem",
+            "details": "Barnier"
+          }
+        ]
       },
       {
-        "name": "Újszínház",
-        "link": "",
-        "items": []
+        "name": "Újszínház"
       },
       {
         "name": "Egyéb előadások",
-        "link": "",
         "items": [
           {
             "title": "A Palacsintás király",
@@ -105,11 +107,5 @@
   "contact": {
     "intro": "Szereplési felkérés, rendezés, szinkron vagy jelentkezés a szinkroniskolába:",
     "email": "info@hadajanos.hu"
-  },
-  "social": {
-    "facebook": "",
-    "instagram": "",
-    "tiktok": "",
-    "youtube": ""
   }
 }
