@@ -1,0 +1,9 @@
+<li class="show" data-date="{{ s.date }}">
+  <div class="show-date"><b>{{ s.date | huDay }}</b><span>{{ s.date | huMonthShort }}</span></div>
+  <div class="show-info">
+    <strong>{{ s.title }}</strong>
+    <span>{{ s.date | huWeekday }}{% if s.time %}, {{ s.time }}{% endif %}{% if s.place %} · {{ s.place }}{% endif %}</span>
+    {% if s.note %}<em>{{ s.note }}</em>{% endif %}
+  </div>
+  {% if s.link %}<a class="btn small" href="{{ s.link }}" target="_blank" rel="noopener">Jegyek</a>{% endif %}
+</li>

@@ -9,6 +9,21 @@ module.exports = function (eleventyConfig) {
 
   eleventyConfig.addFilter("huDate", (d) =>
     new Intl.DateTimeFormat("hu-HU", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(d)));
+  const HU_MONTHS = ["január","február","március","április","május","június","július","augusztus","szeptember","október","november","december"];
+  const HU_SHORT = ["jan.","febr.","márc.","ápr.","máj.","jún.","júl.","aug.","szept.","okt.","nov.","dec."];
+  const HU_DAYS = ["vasárnap","hétfő","kedd","szerda","csütörtök","péntek","szombat"];
+  const parts = (s) => { const [y, m, d] = String(s).slice(0, 10).split("-").map(Number); return { y, m, d, wd: new Date(Date.UTC(y, m - 1, d)).getUTCDay() }; };
+  eleventyConfig.addFilter("huDay", (s) => parts(s).d);
+  eleventyConfig.addFilter("huMonthShort", (s) => HU_SHORT[parts(s).m - 1]);
+  eleventyConfig.addFilter("huMonthYear", (s) => { const p = parts(s); return `${p.y}. ${HU_MONTHS[p.m - 1]}`; });
+  eleventyConfig.addFilter("huWeekday", (s) => HU_DAYS[parts(s).wd]);
+  eleventyConfig.addFilter("huLong", (s) => { const p = parts(s); return `${HU_MONTHS[p.m - 1]} ${p.d}. (${HU_DAYS[p.wd]})`; });
+  eleventyConfig.addFilter("upcoming", (items) => {
+    const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Budapest" }).format(new Date());
+    return (items || []).filter((i) => i && i.date && String(i.date).slice(0, 10) >= today)
+      .map((i) => ({ ...i, date: String(i.date).slice(0, 10) }))
+      .sort((a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || "")));
+  });
   eleventyConfig.addFilter("excerpt", (html) => {
     const t = String(html || "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
     return t.length > 170 ? t.slice(0, 170).replace(/\s+\S*$/, "") + "…" : t;

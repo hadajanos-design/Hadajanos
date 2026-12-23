@@ -1,0 +1,25 @@
+---
+layout: base.njk
+title: Műsor
+permalink: /musor/
+---
+<main id="top">
+  <section class="band page-hero">
+    <div class="wrap"><h1>Műsor</h1></div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      {% set shows = musor.items | upcoming %}
+      <div class="program">
+        {% set month = "" %}
+        {% for s in shows %}
+          {% set m = s.date | huMonthYear %}
+          {% if m != month %}{% if month %}</ul></div>{% endif %}<div class="month"><h2>{{ m }}</h2><ul class="shows">{% set month = m %}{% endif %}
+          {% include "partials/show-row.njk" %}
+        {% endfor %}
+        {% if month %}</ul></div>{% endif %}
+      </div>
+      <p class="empty-shows"{% if shows.length %} hidden{% endif %}>Jelenleg nincs meghirdetett előadás. Nézz vissza később!</p>
+    </div>
+  </section>
+</main>

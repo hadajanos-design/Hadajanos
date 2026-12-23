@@ -17,6 +17,7 @@
   <nav class="nav" aria-label="Fő menü">
     <a class="logo" href="/">{{ site.name }}</a>
     <a href="/#rolam">Rólam</a>
+    <a href="/musor/">Műsor</a>
     <a href="/#szinhaz">Színház</a>
     <a href="/#szinkron">Szinkron</a>
     <a href="/#kepernyo">Képernyő</a>
@@ -53,6 +54,24 @@
   };
   draw();
 }
+
+  const today = new Date(); today.setHours(0,0,0,0);
+  const past = el => { const d = new Date(el.dataset.date + 'T00:00:00'); return d < today; };
+  document.querySelectorAll('.show[data-date]').forEach(li => { if (past(li)) li.remove(); });
+  document.querySelectorAll('.month').forEach(m => { if (!m.querySelector('.show')) m.remove(); });
+  document.querySelectorAll('.home-shows, .program').forEach(list => {
+    if (!list.querySelector('.show')) {
+      const sec = list.closest('#musor'); if (sec) sec.remove();
+      const e = document.querySelector('.empty-shows'); if (e) e.hidden = false;
+    }
+  });
+  const box = document.getElementById('next-show');
+  if (box) {
+    const items = [...box.querySelectorAll('.next-item')];
+    items.forEach(i => i.hidden = true);
+    const next = items.find(i => !past(i));
+    if (next) next.hidden = false; else box.remove();
+  }
   const lb = document.getElementById('lightbox');
   document.querySelectorAll('[data-full]').forEach(b => b.addEventListener('click', () => {
     lb.querySelector('img').src = b.dataset.full;

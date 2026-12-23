@@ -197,6 +197,34 @@ content:
     - name: agency
       label: Ügynökség (üresen hagyva nem látszik)
       type: string
+- name: musor
+  label: Műsor
+  type: file
+  path: _data/musor.json
+  fields:
+  - name: items
+    label: Előadások (a sorrend mindegy, dátum szerint rendeződik; a lejártak maguktól eltűnnek)
+    type: object
+    list: true
+    fields:
+    - name: date
+      label: Dátum
+      type: date
+    - name: time
+      label: Kezdés (pl. 19:00)
+      type: string
+    - name: title
+      label: Előadás címe
+      type: string
+    - name: place
+      label: Helyszín (színház, város)
+      type: string
+    - name: note
+      label: Megjegyzés (pl. bemutató, szerep) – nem kötelező
+      type: string
+    - name: link
+      label: Jegyvásárlás linkje – nem kötelező
+      type: string
 - name: hirek
   label: Hírek
   type: collection
