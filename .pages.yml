@@ -7,6 +7,9 @@ content:
   type: file
   path: _data/site.json
   fields:
+  - name: hidden
+    label: Rejtve a keresők (Google) elől – induláskor kapcsold ki
+    type: boolean
   - name: name
     label: Név
     type: string
