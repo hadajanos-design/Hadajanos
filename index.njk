@@ -55,18 +55,6 @@ layout: base.njk
     <a href="#iskola"><h3>Szinkroniskola</h3><span>Hadart: képzések, workshopok</span></a>
   </nav>
 
-  {% set homeShows = musor.items | upcoming %}
-  {% if homeShows.length %}
-  <section class="band" id="musor">
-    <div class="wrap">
-      <div class="latest-head"><h2>Műsor</h2><a href="/musor/">Teljes műsor</a></div>
-      <ul class="shows home-shows">
-        {% for s in homeShows.slice(0, 6) %}{% include "partials/show-row.njk" %}{% endfor %}
-      </ul>
-    </div>
-  </section>
-  {% endif %}
-
   {% set latest = (collections.hirek or []) | reverse %}
   {% if latest.length %}
   <section class="band latest" id="friss">
