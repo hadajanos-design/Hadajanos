@@ -137,3 +137,9 @@ dialog.lightbox .close{position:fixed;top:14px;right:18px;background:var(--white
 .card h2{font-size:28px;margin:0}.card h2 a{text-decoration:none}.card h2 a:hover{text-decoration:underline}
 .card p{margin:0 0 6px;color:var(--ink)}
 .card .btn{align-self:flex-start;margin-top:auto}
+
+/* friss hírek a főoldalon */
+.latest{background:light-dark(#f3ebe7,#251a1d)}
+.latest-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.latest-head a{font-weight:700;color:var(--curtain)}:root[data-theme=dark] .latest-head a{color:var(--sky)}
+.card h3{font-size:26px;margin:0}.card h3 a{text-decoration:none}.card h3 a:hover{text-decoration:underline}

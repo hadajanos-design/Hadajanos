@@ -45,6 +45,30 @@ layout: base.njk
     <a href="#iskola"><h3>Szinkroniskola</h3><span>Hadart: képzések, workshopok</span></a>
   </nav>
 
+  {% set latest = (collections.hirek or []) | reverse %}
+  {% if latest.length %}
+  <section class="band latest" id="friss">
+    <div class="wrap">
+      <div class="latest-head"><h2>Friss hírek</h2><a href="/hirek/">Összes hír</a></div>
+      <div class="news">
+        {% for post in latest.slice(0, 3) %}
+        <article class="card">
+          <a class="card-img" href="{{ post.url }}" tabindex="-1" aria-hidden="true">
+            {% if post.data.image %}<img src="{{ post.data.image | img(700) }}" alt="" loading="lazy">{% endif %}
+          </a>
+          <div class="card-body">
+            <time>{{ post.date | huDate }}</time>
+            <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
+            <p>{% if post.data.lead %}{{ post.data.lead }}{% else %}{{ post.content | excerpt }}{% endif %}</p>
+            <a class="btn" href="{{ post.url }}">Tovább</a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
   <section class="band" id="rolam">
     <div class="wrap intro">
       <div><h2>Rólam</h2>{% if site.about.photo %}<img class="about-photo" src="{{ site.about.photo | img(800) }}" alt="{{ site.name }}" loading="lazy">{% endif %}</div>
