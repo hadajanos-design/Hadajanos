@@ -1,6 +1,7 @@
 ---
 title: SZINKRON WORKSHOP
 date: 2026-12-23
+position: 2
 image: /img/Beszédóra a szinkronban.webp
 lead: A következő workshopunk 2027. Február 13. Szombat 10-16 óráig
 ---
