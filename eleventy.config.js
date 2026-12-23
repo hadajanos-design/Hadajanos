@@ -7,6 +7,19 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("year", () => new Date().getFullYear());
   eleventyConfig.ignores.add("README.md");
 
+  // Hírek sorrendje: aminek van "Hely a listában" száma, az elöl, szám szerint; utánuk a többi dátum szerint (legújabb elöl).
+  eleventyConfig.addCollection("hirekSorted", (api) => {
+    const posts = api.getFilteredByTag("hirek");
+    const pos = (p) => { const n = parseInt(p.data.position, 10); return Number.isFinite(n) && n > 0 ? n : null; };
+    return posts.slice().sort((a, b) => {
+      const pa = pos(a), pb = pos(b);
+      if (pa !== null && pb !== null && pa !== pb) return pa - pb;
+      if (pa !== null && pb === null) return -1;
+      if (pa === null && pb !== null) return 1;
+      return b.date - a.date;
+    });
+  });
+
   eleventyConfig.addFilter("huDate", (d) =>
     new Intl.DateTimeFormat("hu-HU", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(d)));
   const HU_MONTHS = ["január","február","március","április","május","június","július","augusztus","szeptember","október","november","december"];

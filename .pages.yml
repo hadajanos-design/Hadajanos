@@ -237,6 +237,9 @@ content:
   - name: date
     label: Dátum
     type: date
+  - name: position
+    label: 'Hely a listában: 1 = mindig elöl, 2 = második… Ha üres, dátum szerint kerül a sorba.'
+    type: number
   - name: image
     label: Kép
     type: image

@@ -55,7 +55,7 @@ layout: base.njk
     <a href="#iskola"><h3>Szinkroniskola</h3><span>Hadart: képzések, workshopok</span></a>
   </nav>
 
-  {% set latest = (collections.hirek or []) | reverse %}
+  {% set latest = collections.hirekSorted or [] %}
   {% if latest.length %}
   <section class="band latest" id="friss">
     <div class="wrap">

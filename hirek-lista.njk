@@ -9,7 +9,7 @@ permalink: /hirek/
   </section>
   <section class="band">
     <div class="wrap">
-      {% set posts = collections.hirek | reverse %}
+      {% set posts = collections.hirekSorted %}
       {% if posts.length %}
       <div class="news">
         {% for post in posts %}
