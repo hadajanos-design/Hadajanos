@@ -53,23 +53,34 @@ content:
     - name: intro
       label: Bevezető
       type: text
-    - name: items
-      label: Előadások
+    - name: groups
+      label: Színházak (sorrendjük húzással állítható)
       type: object
       list: true
       fields:
-      - name: title
-        label: Cím
+      - name: name
+        label: Színház neve
         type: string
-      - name: year
-        label: Év (jobb oldalt)
+      - name: link
+        label: A színház honlapja – nem kötelező
         type: string
-      - name: details
-        label: Színház, szerep
-        type: string
-      - name: image
-        label: Kép (plakát vagy jelenetfotó)
-        type: image
+      - name: items
+        label: Előadások ebben a színházban
+        type: object
+        list: true
+        fields:
+        - name: title
+          label: Cím
+          type: string
+        - name: year
+          label: Év (jobb oldalt)
+          type: string
+        - name: details
+          label: 'Szerep (vagy: rendezés)'
+          type: string
+        - name: image
+          label: Kép (plakát vagy jelenetfotó)
+          type: image
   - name: dubbing
     label: Szinkron
     type: object

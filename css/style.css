@@ -184,3 +184,9 @@ dialog.lightbox .close{position:fixed;top:14px;right:18px;background:var(--white
 .social svg{width:18px;height:18px}
 .social.big{margin:22px 0 4px}.social.big a{width:46px;height:46px}.social.big svg{width:21px;height:21px}
 .foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+/* színházak szerint */
+.theatre+.theatre{margin-top:30px}
+.theatre h3{font-size:20px;margin:0 0 8px;color:var(--curtain)}
+:root[data-theme=dark] .theatre h3{color:var(--sky)}
+.theatre h3 a{text-decoration:none}.theatre h3 a:hover{text-decoration:underline}

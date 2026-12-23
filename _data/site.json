@@ -18,16 +18,32 @@
   },
   "theatre": {
     "intro": "Előadások, amelyekben játszom vagy amelyeket rendeztem.",
-    "items": [
+    "groups": [
       {
-        "title": "A Palacsintás király",
-        "year": "100+ előadás",
-        "details": "Rendező, és én játszom a Varázslót"
+        "name": "Hadart Színház",
+        "link": "",
+        "items": []
       },
       {
-        "title": "Attila Ravennában",
-        "year": "2026",
-        "details": "Trigetius - római prefektus"
+        "name": "Újszínház",
+        "link": "",
+        "items": []
+      },
+      {
+        "name": "Egyéb előadások",
+        "link": "",
+        "items": [
+          {
+            "title": "A Palacsintás király",
+            "year": "100+ előadás",
+            "details": "Rendező, és én játszom a Varázslót"
+          },
+          {
+            "title": "Attila Ravennában",
+            "year": "2026",
+            "details": "Trigetius - római prefektus"
+          }
+        ]
       }
     ]
   },
