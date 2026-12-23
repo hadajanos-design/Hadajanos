@@ -4,9 +4,9 @@ date: 2026-12-22
 image: /img/_Y3A9183-K-1.jpg
 lead: |-
   ELSODORT FALU
-  Most próbáljuk Molnár Kristóf rendezésében
+  Most próbáljuk Molnár Kristóf rendezésében.
 ---
-## Én Schönbergert játszom benne. 
+### Én Schönbergert játszom benne. 
 
 ### Elindultak a rendelkező próbák.
 
