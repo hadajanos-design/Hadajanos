@@ -176,3 +176,11 @@ dialog.lightbox .close{position:fixed;top:14px;right:18px;background:var(--white
 .news.compact p{font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .news.compact .more{margin-top:auto;font-weight:700;font-size:14px;color:var(--curtain)}
 :root[data-theme=dark] .news.compact .more{color:var(--sky)}
+
+/* közösségi ikonok */
+.social{list-style:none;display:flex;gap:10px;margin:0;padding:0}
+.social a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);color:var(--white);transition:background .2s}
+.social a:hover,.social a:focus-visible{background:rgba(255,255,255,.22)}
+.social svg{width:18px;height:18px}
+.social.big{margin:22px 0 4px}.social.big a{width:46px;height:46px}.social.big svg{width:21px;height:21px}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}

@@ -31,7 +31,7 @@
 
 {{ content | safe }}
 
-<footer><div class="wrap">© {{ "now" | year }} {{ site.name }}, hadajanos.hu</div></footer>
+<footer><div class="wrap foot">{% set socialClass = "" %}{% include "partials/social.njk" %}<span>© {{ "now" | year }} {{ site.name }}, hadajanos.hu</span></div></footer>
 
 <dialog class="lightbox" id="lightbox"><button class="close" aria-label="Bezárás">×</button><img alt=""><p></p></dialog>
 

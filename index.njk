@@ -168,6 +168,7 @@ layout: base.njk
       <div>
         <p>{{ site.contact.intro }}</p>
         <a class="mail" href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>
+        {% set socialClass = "big" %}{% include "partials/social.njk" %}
         {% if site.contact.phone or site.contact.agency %}
         <dl>
           {% if site.contact.phone %}<dt>Telefon</dt><dd><a href="tel:{{ site.contact.phone | replace(' ', '') }}">{{ site.contact.phone }}</a></dd>{% endif %}

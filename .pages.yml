@@ -197,6 +197,22 @@ content:
     - name: agency
       label: Ügynökség (üresen hagyva nem látszik)
       type: string
+  - name: social
+    label: Közösségi oldalak (a teljes linket másold be; ha üres, az ikon nem jelenik meg)
+    type: object
+    fields:
+    - name: facebook
+      label: Facebook
+      type: string
+    - name: instagram
+      label: Instagram
+      type: string
+    - name: tiktok
+      label: TikTok
+      type: string
+    - name: youtube
+      label: YouTube
+      type: string
 - name: musor
   label: Műsor
   type: file

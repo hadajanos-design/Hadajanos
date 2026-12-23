@@ -1,0 +1,9 @@
+{% set soc = site.social or {} %}
+{% if soc.facebook or soc.instagram or soc.tiktok or soc.youtube %}
+<ul class="social{% if socialClass %} {{ socialClass }}{% endif %}">
+  {% if soc.facebook %}<li><a href="{{ soc.facebook }}" target="_blank" rel="noopener" aria-label="Facebook">{{ "facebook" | icon | safe }}</a></li>{% endif %}
+  {% if soc.instagram %}<li><a href="{{ soc.instagram }}" target="_blank" rel="noopener" aria-label="Instagram">{{ "instagram" | icon | safe }}</a></li>{% endif %}
+  {% if soc.tiktok %}<li><a href="{{ soc.tiktok }}" target="_blank" rel="noopener" aria-label="TikTok">{{ "tiktok" | icon | safe }}</a></li>{% endif %}
+  {% if soc.youtube %}<li><a href="{{ soc.youtube }}" target="_blank" rel="noopener" aria-label="YouTube">{{ "youtube" | icon | safe }}</a></li>{% endif %}
+</ul>
+{% endif %}

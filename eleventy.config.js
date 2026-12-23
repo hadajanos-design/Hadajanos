@@ -20,6 +20,15 @@ module.exports = function (eleventyConfig) {
     });
   });
 
+  // Közösségi ikonok a Simple Icons (CC0) csomagból
+  const fs = require("fs");
+  eleventyConfig.addFilter("icon", (name) => {
+    try {
+      return fs.readFileSync(require.resolve(`simple-icons/icons/${name}.svg`), "utf8")
+        .replace("<svg ", '<svg aria-hidden="true" focusable="false" fill="currentColor" ').replace(/<title>.*?<\/title>/, "");
+    } catch (e) { return ""; }
+  });
+
   eleventyConfig.addFilter("huDate", (d) =>
     new Intl.DateTimeFormat("hu-HU", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(d)));
   const HU_MONTHS = ["január","február","március","április","május","június","július","augusztus","szeptember","október","november","december"];
