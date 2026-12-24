@@ -18,34 +18,47 @@
   },
   "theatre": {
     "intro": "Előadások, amelyekben játszom vagy amelyeket rendeztem.",
-    "groups": [
+    "theatres": [
       {
         "name": "Hadart Színház",
-        "items": [
-          {
-            "title": "OSCAR",
-            "year": "A kedvencem",
-            "details": "Barnier"
-          }
-        ]
+        "link": ""
       },
       {
-        "name": "Újszínház"
+        "name": "Újszínház",
+        "link": ""
       },
       {
-        "name": "Egyéb előadások",
-        "items": [
-          {
-            "title": "A Palacsintás király",
-            "year": "100+ előadás",
-            "details": "Rendező, és én játszom a Varázslót"
-          },
-          {
-            "title": "Attila Ravennában",
-            "year": "2026",
-            "details": "Trigetius - római prefektus"
-          }
-        ]
+        "name": "Egyéb",
+        "link": ""
+      }
+    ],
+    "items": [
+      {
+        "title": "OSCAR",
+        "year": "A kedvencem",
+        "details": "Barnier",
+        "theatres": [
+          "Hadart Színház"
+        ],
+        "image": ""
+      },
+      {
+        "title": "A Palacsintás király",
+        "year": "100+ előadás",
+        "details": "Rendező, és én játszom a Varázslót",
+        "theatres": [
+          "Egyéb"
+        ],
+        "image": ""
+      },
+      {
+        "title": "Attila Ravennában",
+        "year": "2026",
+        "details": "Trigetius - római prefektus",
+        "theatres": [
+          "Újszínház"
+        ],
+        "image": ""
       }
     ]
   },

@@ -53,34 +53,46 @@ content:
     - name: intro
       label: Bevezető
       type: text
-    - name: groups
-      label: Színházak (sorrendjük húzással állítható)
+    - name: theatres
+      label: Színházak sorrendje és honlapja (a sorrend húzással állítható)
       type: object
       list: true
       fields:
       - name: name
-        label: Színház neve
+        label: Színház neve (ne írd át – új színházhoz szólj Claude-nak)
         type: string
       - name: link
         label: A színház honlapja – nem kötelező
         type: string
-      - name: items
-        label: Előadások ebben a színházban
-        type: object
-        list: true
-        fields:
-        - name: title
-          label: Cím
-          type: string
-        - name: year
-          label: Év (jobb oldalt)
-          type: string
-        - name: details
-          label: 'Szerep (vagy: rendezés)'
-          type: string
-        - name: image
-          label: Kép (plakát vagy jelenetfotó)
-          type: image
+    - name: items
+      label: Előadások (a sorrend húzással állítható)
+      type: object
+      list: true
+      fields:
+      - name: title
+        label: Cím
+        type: string
+      - name: theatres
+        label: Melyik színházban? (több is bejelölhető)
+        type: select
+        options:
+          multiple: true
+          values:
+          - value: Hadart Színház
+            label: Hadart Színház
+          - value: Újszínház
+            label: Újszínház
+          - value: Egyéb
+            label: Egyéb
+      - name: year
+        label: Év (jobb oldalt)
+        type: string
+      - name: details
+        label: 'Szerep (vagy: rendezés)'
+        type: string
+      - name: image
+        label: Kép (plakát vagy jelenetfotó)
+        type: image
   - name: dubbing
     label: Szinkron
     type: object

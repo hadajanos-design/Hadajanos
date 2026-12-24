@@ -29,6 +29,13 @@ module.exports = function (eleventyConfig) {
     } catch (e) { return ""; }
   });
 
+  // Színház rész: az adott színházhoz bejelölt előadások (jelölés nélkül: Egyéb)
+  eleventyConfig.addFilter("inTheatre", (items, name) =>
+    (items || []).filter((i) => {
+      const t = Array.isArray(i.theatres) ? i.theatres : (i.theatres ? [i.theatres] : []);
+      return t.includes(name) || (name === "Egyéb" && t.length === 0);
+    }));
+
   eleventyConfig.addFilter("huDate", (d) =>
     new Intl.DateTimeFormat("hu-HU", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(d)));
   const HU_MONTHS = ["január","február","március","április","május","június","július","augusztus","szeptember","október","november","december"];

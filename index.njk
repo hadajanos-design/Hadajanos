@@ -94,15 +94,18 @@ layout: base.njk
     <div class="wrap split">
       <div><h2>Színház</h2><p>{{ site.theatre.intro }}</p></div>
       <div class="theatres">
-        {% for g in site.theatre.groups %}{% if g.items and g.items.length %}
+        {% for g in site.theatre.theatres %}
+        {% set shows = site.theatre.items | inTheatre(g.name) %}
+        {% if shows.length %}
         <div class="theatre">
           <h3>{% if g.link %}<a href="{{ g.link }}" target="_blank" rel="noopener">{{ g.name }}</a>{% else %}{{ g.name }}{% endif %}</h3>
           <ul class="list">
-            {% for i in g.items %}<li{% if i.image %} class="has-img"{% endif %}>{% if i.image %}<img class="thumb" src="{{ i.image | img(300) }}" alt="" loading="lazy">{% endif %}<b>{{ i.title }}</b><time>{{ i.year }}</time><span>{{ i.details }}</span></li>
+            {% for i in shows %}<li{% if i.image %} class="has-img"{% endif %}>{% if i.image %}<img class="thumb" src="{{ i.image | img(300) }}" alt="" loading="lazy">{% endif %}<b>{{ i.title }}</b><time>{{ i.year }}</time><span>{{ i.details }}</span></li>
             {% endfor %}
           </ul>
         </div>
-        {% endif %}{% endfor %}
+        {% endif %}
+        {% endfor %}
       </div>
     </div>
   </section>
