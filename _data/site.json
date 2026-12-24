@@ -60,6 +60,11 @@
     "intro": "Filmek, sorozatok és animációk, amelyekben a magyar hangot adom. Min éppen dolgozom.",
     "items": [
       {
+        "title": "Az élet szép ",
+        "year": "Erre vagyok a legbüszkébb",
+        "details": "Roberto Benigni"
+      },
+      {
         "title": "Simpson család",
         "year": "A Masterfilm stúdióban készitjük még mindig.",
         "details": "Én Homer vagyok, és az a hír járja, hogy jön a mozifilm belőlele. Rettenetesen várom, mert az már egy komolyabb dolog, mint a sorozat. Talán 2027 elején csináljuk. Hogy mikor kerül moziba, nem tudom még."
@@ -68,11 +73,6 @@
         "title": "Brown atya",
         "year": "Ezt a sorozatot Haás Vander Péter barátomtól örököltem.",
         "details": "Szó szerint. Hiszen itt hagyott minket. Bár ő csinálná még most is"
-      },
-      {
-        "title": "Az élet szép ",
-        "year": "Erre vagyok a legbüszkébb",
-        "details": "Roberto Benigni"
       }
     ]
   },
