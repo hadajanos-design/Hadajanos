@@ -111,7 +111,8 @@
   "school": {
     "title": "Hadart szinkroniskola",
     "text": "A szinkroniskolámban azoknak tanítom a szinkronszínészetet, akik komolyan érdeklődnek iránta: hogyan dolgozz a mikrofon előtt, hogyan kövesd a képet és a szájmozgást, és hogyan maradj közben színész.",
-    "button": "Érdekel a képzés"
+    "button": "Érdekel a képzés",
+    "buttonLink": "https://hadartszinhaz.hu/hadart-szinkron-iskola-landing-page-2022/"
   },
   "workshop": {
     "show": true,
@@ -122,7 +123,8 @@
       "vezeti: Háda János",
       "ajándékba is megvehető"
     ],
-    "button": "Jelentkezem"
+    "button": "Jelentkezem",
+    "buttonLink": "https://hadartszinhaz.hu/hadart-szinkron-iskola-landing-page-2024/"
   },
   "contact": {
     "intro": "Szereplési felkérés, rendezés, szinkron vagy jelentkezés a szinkroniskolába:",
