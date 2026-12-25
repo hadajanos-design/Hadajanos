@@ -98,7 +98,7 @@ layout: base.njk
         {% set shows = site.theatre.items | inTheatre(g.name) %}
         {% if shows.length %}
         <div class="theatre">
-          <h3>{% if g.link %}<a href="{{ g.link }}" target="_blank" rel="noopener">{{ g.name }}</a>{% else %}{{ g.name }}{% endif %}</h3>
+          <h3>{% if g.link %}<a href="{{ g.link | url }}" target="_blank" rel="noopener">{{ g.name }}</a>{% else %}{{ g.name }}{% endif %}</h3>
           <ul class="list">
             {% for i in shows %}<li{% if i.image %} class="has-img"{% endif %}>{% if i.image %}<img class="thumb" src="{{ i.image | img(300) }}" alt="" loading="lazy">{% endif %}<b>{{ i.title }}</b><time>{{ i.year }}</time><span>{{ i.details }}</span></li>
             {% endfor %}
@@ -155,7 +155,7 @@ layout: base.njk
       <div>
         <h2>{{ site.school.title }}</h2>
         <p>{{ site.school.text }}</p>
-        <a class="btn light" href="#kapcsolat">{{ site.school.button }}</a>
+        <a class="btn light" href="{{ site.school.buttonLink | url('#kapcsolat') }}"{% if site.school.buttonLink and site.school.buttonLink[0] != '#' %} target="_blank" rel="noopener"{% endif %}>{{ site.school.button }}</a>
       </div>
       {% if site.workshop.show %}
       <div class="ws">
@@ -166,7 +166,7 @@ layout: base.njk
           {% for p in site.workshop.points %}<li>{{ p }}</li>
           {% endfor %}
         </ul>
-        <a class="btn" href="#kapcsolat">{{ site.workshop.button }}</a>
+        <a class="btn" href="{{ site.workshop.buttonLink | url('#kapcsolat') }}"{% if site.workshop.buttonLink and site.workshop.buttonLink[0] != '#' %} target="_blank" rel="noopener"{% endif %}>{{ site.workshop.button }}</a>
       </div>
       {% endif %}
     </div>

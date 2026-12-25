@@ -36,6 +36,15 @@ module.exports = function (eleventyConfig) {
       return t.includes(name) || (name === "Egyéb" && t.length === 0);
     }));
 
+  // Linkek javítása: ha valaki https:// nélkül írja be (pl. www.oldal.hu), kiegészíti.
+  eleventyConfig.addFilter("url", (u, fallback) => {
+    let v = String(u || "").trim();
+    if (!v) return fallback || "";
+    if (/^(https?:|mailto:|tel:|#|\/)/i.test(v)) return v;
+    if (/^[^\s\/]+@[^\s\/]+\.[a-z]{2,}$/i.test(v)) return "mailto:" + v;
+    return "https://" + v.replace(/^\/+/, "");
+  });
+
   eleventyConfig.addFilter("huDate", (d) =>
     new Intl.DateTimeFormat("hu-HU", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(d)));
   const HU_MONTHS = ["január","február","március","április","május","június","július","augusztus","szeptember","október","november","december"];

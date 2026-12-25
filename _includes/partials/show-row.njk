@@ -5,5 +5,5 @@
     <span>{{ s.date | huWeekday }}{% if s.time %}, {{ s.time }}{% endif %}{% if s.place %} · {{ s.place }}{% endif %}</span>
     {% if s.note %}<em>{{ s.note }}</em>{% endif %}
   </div>
-  {% if s.link %}<a class="btn small" href="{{ s.link }}" target="_blank" rel="noopener">Jegyek</a>{% endif %}
+  {% if s.link %}<a class="btn small" href="{{ s.link | url }}" target="_blank" rel="noopener">Jegyek</a>{% endif %}
 </li>

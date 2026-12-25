@@ -181,6 +181,9 @@ content:
     - name: button
       label: Gomb felirata
       type: string
+    - name: buttonLink
+      label: Gomb linkje (pl. www.hadart.hu vagy a jelentkezési űrlap címe). Ha üres, a Kapcsolatra visz.
+      type: string
   - name: workshop
     label: Következő workshop
     type: object
@@ -203,6 +206,9 @@ content:
       list: true
     - name: button
       label: Gomb felirata
+      type: string
+    - name: buttonLink
+      label: Gomb linkje (pl. a jelentkezési vagy vásárlási oldal címe). Ha üres, a Kapcsolatra visz.
       type: string
   - name: contact
     label: Kapcsolat
