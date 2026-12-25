@@ -20,7 +20,8 @@
     "intro": "Előadások, amelyekben játszom vagy amelyeket rendeztem.",
     "theatres": [
       {
-        "name": "Hadart Színház"
+        "name": "Hadart Színház",
+        "link": "www.hadartszinhaz.hu"
       },
       {
         "name": "Újszínház"
@@ -53,6 +54,13 @@
         ],
         "year": "2026",
         "details": "Trigetius - római prefektus"
+      },
+      {
+        "title": "Jöhetsz drágám ( rendező - szereplő )",
+        "theatres": [
+          "Hadart Színház"
+        ],
+        "details": "Horváth Lajos"
       }
     ]
   },
