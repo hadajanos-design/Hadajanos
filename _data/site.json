@@ -106,7 +106,15 @@
   },
   "gallery": {
     "show": true,
-    "title": "Galéria"
+    "title": "Galéria",
+    "items": [
+      {
+        "image": "/img/_Y3A9151.jpg"
+      },
+      {
+        "image": "/img/_Y3A9220.jpg"
+      }
+    ]
   },
   "school": {
     "title": "Hadart szinkroniskola",
