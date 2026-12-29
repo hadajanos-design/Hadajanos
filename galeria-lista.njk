@@ -1,0 +1,33 @@
+---
+layout: base.njk
+title: Galéria
+permalink: /galeria/
+---
+<main id="top">
+  <section class="band page-hero">
+    <div class="wrap"><h1>Galéria</h1></div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      {% set groups = collections.albumok | albumGroups %}
+      {% for grp in groups %}
+      <div class="album-group">
+        {% if grp.name %}<h2>{{ grp.name }}</h2>{% endif %}
+        <div class="albums">
+          {% for a in grp.albums %}
+          {% set pics = a | albumImages(a.data.photos, a.data.images) %}
+          {% set cover = a.data.cover or (pics[0].image if pics.length else "") %}
+          <a class="album" href="{{ a.url }}">
+            <span class="album-img">{% if cover %}<img src="{{ cover | img(600) }}" alt="" loading="lazy">{% endif %}</span>
+            <span class="album-title">{{ a.data.title }}</span>
+            <span class="album-count">{{ pics.length }} kép</span>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+      {% else %}
+      <p>Hamarosan itt lesznek a képek.</p>
+      {% endfor %}
+    </div>
+  </section>
+</main>

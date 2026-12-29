@@ -1,0 +1,24 @@
+---
+layout: base.njk
+---
+{% set pics = page | albumImages(photos, images) %}
+<main id="top">
+  <section class="band page-hero">
+    <div class="wrap">
+      <p class="post-date"><a href="/galeria/">Galéria</a>{% if category %}, {{ category }}{% endif %}</p>
+      <h1>{{ title }}</h1>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      {% if intro %}<p class="album-intro">{{ intro }}</p>{% endif %}
+      {% if pics.length %}
+      <div class="gallery">
+        {% for g in pics %}<figure style="margin:0"><button type="button" data-full="{{ g.image | img(1600) }}" data-caption="{{ g.caption }}" aria-label="{{ g.caption or 'Kép megnyitása' }}"><img src="{{ g.image | img(600) }}" alt="{{ g.caption }}" loading="lazy">{% if g.caption %}<figcaption>{{ g.caption }}</figcaption>{% endif %}</button></figure>
+        {% endfor %}
+      </div>
+      {% else %}<p>Ebben az albumban még nincs kép.</p>{% endif %}
+      <a class="back" href="/galeria/">Vissza a galériához</a>
+    </div>
+  </section>
+</main>

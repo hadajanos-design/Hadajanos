@@ -104,19 +104,6 @@
     "tvSubtitle": "Jocó szerepében",
     "more": "Ide kerülhetnek a korábbi sorozat- és filmszerepeim is."
   },
-  "gallery": {
-    "show": true,
-    "title": "Galéria",
-    "items": [
-      {
-        "image": "/img/_Y3A9151.jpg"
-      },
-      {
-        "image": "/img/_Y3A9220.jpg",
-        "caption": "Panelhősökhöz készült kép"
-      }
-    ]
-  },
   "school": {
     "title": "Hadart szinkroniskola",
     "text": "A szinkroniskolámban azoknak tanítom a szinkronszínészetet, akik komolyan érdeklődnek iránta: hogyan dolgozz a mikrofon előtt, hogyan kövesd a képet és a szájmozgást, és hogyan maradj közben színész.",

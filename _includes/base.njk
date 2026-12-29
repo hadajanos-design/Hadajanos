@@ -21,7 +21,7 @@
     <a href="/#szinhaz">Színház</a>
     <a href="/#szinkron">Szinkron</a>
     <a href="/#kepernyo">Képernyő</a>
-    {% if site.gallery.show and site.gallery.items.length %}<a href="/#galeria">Galéria</a>{% endif %}
+    {% if collections.albumok and collections.albumok.length %}<a href="/galeria/">Galéria</a>{% endif %}
     <a href="/#iskola">Szinkroniskola</a>
     {% if collections.hirek and collections.hirek.length %}<a href="/hirek/">Hírek</a>{% endif %}
     {% for p in collections.oldalak %}{% if p.data.menu %}<a href="{{ p.url }}">{{ p.data.title }}</a>{% endif %}{% endfor %}
@@ -33,7 +33,7 @@
 
 <footer><div class="wrap foot">{% set socialClass = "" %}{% include "partials/social.njk" %}<span>© {{ "now" | year }} {{ site.name }}, hadajanos.hu</span></div></footer>
 
-<dialog class="lightbox" id="lightbox"><button class="close" aria-label="Bezárás">×</button><img alt=""><p></p></dialog>
+<dialog class="lightbox" id="lightbox"><button class="close" aria-label="Bezárás">×</button><button class="lb-nav prev" aria-label="Előző kép">‹</button><button class="lb-nav next" aria-label="Következő kép">›</button><img alt=""><p></p></dialog>
 
 <script>
 {
@@ -73,12 +73,19 @@
     if (next) next.hidden = false; else box.remove();
   }
   const lb = document.getElementById('lightbox');
-  document.querySelectorAll('[data-full]').forEach(b => b.addEventListener('click', () => {
+  const shots = [...document.querySelectorAll('[data-full]')];
+  let cur = 0;
+  const show = (i) => {
+    cur = (i + shots.length) % shots.length; const b = shots[cur];
     lb.querySelector('img').src = b.dataset.full;
     lb.querySelector('img').alt = b.dataset.caption || '';
     lb.querySelector('p').textContent = b.dataset.caption || '';
-    lb.showModal();
-  }));
+    lb.querySelectorAll('.lb-nav').forEach(n => n.hidden = shots.length < 2);
+  };
+  shots.forEach((b, i) => b.addEventListener('click', () => { show(i); lb.showModal(); }));
+  lb.querySelector('.prev').addEventListener('click', e => { e.stopPropagation(); show(cur - 1); });
+  lb.querySelector('.next').addEventListener('click', e => { e.stopPropagation(); show(cur + 1); });
+  document.addEventListener('keydown', e => { if (!lb.open) return; if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
   lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('close')) lb.close(); });
 }
 </script>

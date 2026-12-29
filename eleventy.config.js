@@ -45,6 +45,26 @@ module.exports = function (eleventyConfig) {
     return "https://" + v.replace(/^\/+/, "");
   });
 
+  // Galéria: egy album képei (a tömegesen feltöltött "photos" és az aláírásos "images" együtt)
+  eleventyConfig.addFilter("albumImages", (_page, photos, images) => {
+    const a = (Array.isArray(photos) ? photos : photos ? [photos] : []).filter(Boolean).map((p) => ({ image: p, caption: "" }));
+    const b = (Array.isArray(images) ? images : []).filter((i) => i && i.image).map((i) => ({ image: i.image, caption: i.caption || "" }));
+    return a.concat(b);
+  });
+  // Galéria: albumok csoportokba, a "Sorrend" szám szerint (üres = a végére)
+  eleventyConfig.addFilter("albumGroups", (albums) => {
+    const pos = (x) => { const n = parseInt(x.data.position, 10); return Number.isFinite(n) && n > 0 ? n : 9999; };
+    const sorted = (albums || []).slice().sort((x, y) => pos(x) - pos(y) || String(x.data.title).localeCompare(String(y.data.title), "hu"));
+    const groups = [];
+    for (const al of sorted) {
+      const name = String(al.data.category || "").trim();
+      let g = groups.find((gr) => gr.name.toLowerCase() === name.toLowerCase());
+      if (!g) { g = { name, albums: [] }; groups.push(g); }
+      g.albums.push(al);
+    }
+    return groups;
+  });
+
   eleventyConfig.addFilter("huDate", (d) =>
     new Intl.DateTimeFormat("hu-HU", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(d)));
   const HU_MONTHS = ["január","február","március","április","május","június","július","augusztus","szeptember","október","november","december"];

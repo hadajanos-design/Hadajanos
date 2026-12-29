@@ -144,30 +144,6 @@ content:
     - name: more
       label: Kiegészítő szöveg
       type: text
-  - name: gallery
-    label: Galéria
-    type: object
-    fields:
-    - name: show
-      label: Látszódjon
-      type: boolean
-    - name: title
-      label: Cím
-      type: string
-    - name: intro
-      label: Bevezető (nem kötelező)
-      type: text
-    - name: items
-      label: Képek
-      type: object
-      list: true
-      fields:
-      - name: image
-        label: Kép
-        type: image
-      - name: caption
-        label: Képaláírás
-        type: string
   - name: school
     label: Szinkroniskola
     type: object
@@ -294,6 +270,43 @@ content:
   - name: body
     label: A cikk szövege
     type: rich-text
+- name: galeria
+  label: Galéria (albumok)
+  type: collection
+  path: galeria
+  format: yaml-frontmatter
+  fields:
+  - name: title
+    label: Album címe (pl. OSCAR, Jöhetsz drágám, Családi fotók)
+    type: string
+  - name: category
+    label: Csoport (pl. Előadásképek, Újszínház, Család). Az azonos nevűek egy csoportba kerülnek.
+    type: string
+  - name: position
+    label: 'Sorrend: 1 = első, 2 = második… Ha üres, a végére kerül.'
+    type: number
+  - name: cover
+    label: Borítókép (ha üres, az első kép lesz az)
+    type: image
+  - name: intro
+    label: Rövid leírás (nem kötelező)
+    type: text
+  - name: photos
+    label: Képek – egyszerre több is kiválasztható
+    type: image
+    options:
+      multiple: true
+  - name: images
+    label: Képek aláírással (nem kötelező, egyesével)
+    type: object
+    list: true
+    fields:
+    - name: image
+      label: Kép
+      type: image
+    - name: caption
+      label: Képaláírás
+      type: string
 - name: oldalak
   label: Saját oldalak
   type: collection

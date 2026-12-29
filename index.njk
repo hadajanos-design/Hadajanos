@@ -137,19 +137,6 @@ layout: base.njk
     </div>
   </section>
 
-  {% if site.gallery.show and site.gallery.items.length %}
-  <section class="band" id="galeria">
-    <div class="wrap">
-      <h2>{{ site.gallery.title }}</h2>
-      {% if site.gallery.intro %}<p>{{ site.gallery.intro }}</p>{% endif %}
-      <div class="gallery">
-        {% for g in site.gallery.items %}{% if g.image %}<figure style="margin:0"><button type="button" data-full="{{ g.image | img(1600) }}" data-caption="{{ g.caption }}" aria-label="{{ g.caption or 'Kép megnyitása' }}"><img src="{{ g.image | img(600) }}" alt="{{ g.caption }}" loading="lazy">{% if g.caption %}<figcaption>{{ g.caption }}</figcaption>{% endif %}</button></figure>{% endif %}
-        {% endfor %}
-      </div>
-    </div>
-  </section>
-  {% endif %}
-
   <section class="band school" id="iskola">
     <div class="wrap split">
       <div>
