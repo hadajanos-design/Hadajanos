@@ -12,6 +12,7 @@ layout: base.njk
   <section class="band">
     <div class="wrap prose">
       {% if image %}<img class="page-img" src="{{ image | img(1000) }}" alt="{{ title }}">{% endif %}
+      {% if video %}{{ video | embed | safe }}{% endif %}
       {% if applyLink %}<p><a class="btn" href="{{ applyLink | url }}" target="_blank" rel="noopener">{{ applyLabel or "Információk és jelentkezés" }}</a></p>{% endif %}
       {{ content | safe }}
       {% if applyLink %}<p style="margin-top:24px"><a class="btn" href="{{ applyLink | url }}" target="_blank" rel="noopener">{{ applyLabel or "Információk és jelentkezés" }}</a></p>

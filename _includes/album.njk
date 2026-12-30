@@ -12,6 +12,7 @@ layout: base.njk
   <section class="band">
     <div class="wrap">
       {% if intro %}<p class="album-intro">{{ intro }}</p>{% endif %}
+      {% for v in videos or [] %}{{ v | embed | safe }}{% endfor %}
       {% if pics.length %}
       <div class="gallery">
         {% for g in pics %}<figure style="margin:0"><button type="button" data-full="{{ g.image | img(1600) }}" data-caption="{{ g.caption }}" aria-label="{{ g.caption or 'Kép megnyitása' }}"><img src="{{ g.image | img(600) }}" alt="{{ g.caption }}" loading="lazy">{% if g.caption %}<figcaption>{{ g.caption }}</figcaption>{% endif %}</button></figure>

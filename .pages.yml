@@ -140,6 +140,9 @@ content:
   - name: image
     label: Kép (nem kötelező)
     type: image
+  - name: video
+    label: Videó (YouTube vagy Vimeo link) – nem kötelező
+    type: string
   - name: body
     label: A fejezet szövege
     type: rich-text
@@ -309,6 +312,9 @@ content:
   - name: image
     label: Kép
     type: image
+  - name: video
+    label: Videó (YouTube vagy Vimeo link) – nem kötelező
+    type: string
   - name: applyLabel
     label: Jelentkezés gomb felirata
     type: string
@@ -435,6 +441,9 @@ content:
   - name: image
     label: Kép
     type: image
+  - name: video
+    label: Videó (YouTube vagy Vimeo link) – nem kötelező
+    type: string
   - name: lead
     label: Rövid bevezető a listában (ha üres, a szöveg elejéből készül)
     type: text
@@ -475,6 +484,10 @@ content:
   - name: intro
     label: Rövid leírás (nem kötelező)
     type: text
+  - name: videos
+    label: Videók (YouTube vagy Vimeo linkek) – nem kötelező
+    type: string
+    list: true
   - name: photos
     label: Képek – egyszerre több is kiválasztható
     type: image
@@ -520,6 +533,9 @@ content:
   - name: image
     label: Fő kép (nem kötelező)
     type: image
+  - name: video
+    label: Videó (YouTube vagy Vimeo link) – nem kötelező
+    type: string
   - name: body
     label: Szöveg
     type: rich-text

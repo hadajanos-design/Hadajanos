@@ -85,6 +85,25 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("md", (s) => md.render(String(s || "")));
   eleventyConfig.addFilter("nl2br", (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\n/g, "<br>"));
 
+  // Videók: YouTube / Vimeo link beágyazott lejátszóvá alakítása
+  const videoEmbed = (url) => {
+    const u = String(url || "").trim().replace(/&amp;/g, "&");
+    let m = u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+    if (m) return `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${m[1]}" title="Videó" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+    m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+    if (m) return `<div class="video"><iframe src="https://player.vimeo.com/video/${m[1]}" title="Videó" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>`;
+    return "";
+  };
+  eleventyConfig.addFilter("embed", videoEmbed);
+  // Ha egy bekezdésben csak egy YouTube/Vimeo link áll, lejátszóvá alakul
+  eleventyConfig.addTransform("video-embeds", function (content) {
+    if (!(this.page.outputPath || "").endsWith(".html")) return content;
+    return content.replace(/<p>\s*(?:<a [^>]*href="([^"]+)"[^>]*>[^<]*<\/a>|(https?:\/\/[^\s<]+))\s*<\/p>/g, (all, href, bare) => {
+      const e = videoEmbed(href || bare);
+      return e || all;
+    });
+  });
+
   eleventyConfig.addFilter("huDate", (d) =>
     new Intl.DateTimeFormat("hu-HU", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(d)));
   const HU_MONTHS = ["január","február","március","április","május","június","július","augusztus","szeptember","október","november","december"];

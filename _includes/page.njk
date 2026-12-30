@@ -8,6 +8,7 @@ layout: base.njk
   <section class="band">
     <div class="wrap prose">
       {% if image %}<img class="page-img" src="{{ image | img(1400) }}" alt="{{ title }}">{% endif %}
+      {% if video %}{{ video | embed | safe }}{% endif %}
       {{ content | safe }}
       <a class="back" href="/">Vissza a főoldalra</a>
     </div>
