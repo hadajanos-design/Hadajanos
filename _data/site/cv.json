@@ -1,20 +1,19 @@
 {
-  "intro": "",
+  "intro": "Iskoláim, és hogy hogy éreztem magam ott.",
   "education": [
     {
-      "years": "",
+      "years": "1985-1989",
       "school": "Színművészeti",
-      "details": ""
+      "details": "Szinész"
     },
     {
-      "years": "",
-      "school": "Kulturális menedzser képzés",
-      "details": ""
+      "years": "2003",
+      "school": "Kulturális menedzser képzés"
     }
   ],
   "career": [
     {
-      "years": "",
+      "years": "1991-2011",
       "place": "József Attila Színház",
       "details": "színész, rendező, 20 évig"
     }
