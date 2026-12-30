@@ -263,3 +263,8 @@ dialog.lightbox .prev{left:12px}dialog.lightbox .next{right:12px}
 .btn.ghost{background:transparent;color:var(--curtain);border:2px solid var(--curtain);margin-left:8px}
 :root[data-theme=dark] .btn.ghost{color:var(--sky);border-color:var(--sky)}
 .cv-story{margin-top:32px}.cv-story a{font-weight:700;color:var(--curtain)}
+
+.btn.ghost-light{background:transparent;color:var(--white);border:2px solid rgba(255,255,255,.7);margin-left:8px}
+.btn.ghost-light:hover{background:rgba(255,255,255,.12)}
+.prose ol,.prose ul{padding-left:22px}.prose li{margin:6px 0}
+.prose a.btn{color:var(--white);text-decoration:none}

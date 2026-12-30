@@ -272,7 +272,7 @@ content:
     label: Kiegészítő szöveg
     type: text
 - name: school
-  label: Szinkroniskola
+  label: Szinkroniskola – főoldali rész
   type: file
   path: _data/site/school.json
   fields:
@@ -283,11 +283,35 @@ content:
     label: Szöveg
     type: text
   - name: button
-    label: Gomb felirata
+    label: Második gomb felirata (pl. Érdekel a képzés)
     type: string
   - name: buttonLink
     label: Gomb linkje (pl. www.hadart.hu vagy a jelentkezési űrlap címe). Ha üres, a Kapcsolatra visz.
     type: string
+- name: szinkronkepzes
+  label: Szinkroniskola – részletek oldal
+  type: file
+  path: szinkronkepzes.md
+  format: yaml-frontmatter
+  fields:
+  - name: title
+    label: Oldal címe
+    type: string
+  - name: lead
+    label: Alcím (pl. 2027 februártól újra kurzusokat indítunk)
+    type: string
+  - name: image
+    label: Kép
+    type: image
+  - name: applyLabel
+    label: Jelentkezés gomb felirata
+    type: string
+  - name: applyLink
+    label: Jelentkezés gomb linkje (pl. a jelentkezési űrlap címe). Ha üres, a gomb a Kapcsolatra visz.
+    type: string
+  - name: body
+    label: Az oldal szövege (félkövér, listák, linkek a szerkesztő eszköztárával)
+    type: rich-text
 - name: workshop
   label: Következő workshop
   type: file

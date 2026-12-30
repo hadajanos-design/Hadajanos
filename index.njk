@@ -144,7 +144,8 @@ layout: base.njk
       <div>
         <h2>{{ site.school.title }}</h2>
         <p>{{ site.school.text }}</p>
-        <a class="btn light" href="{{ site.school.buttonLink | url('#kapcsolat') }}"{% if site.school.buttonLink and site.school.buttonLink[0] != '#' %} target="_blank" rel="noopener"{% endif %}>{{ site.school.button }}</a>
+        <a class="btn light" href="/szinkronkepzes/">Tovább a részletekhez</a>
+        <a class="btn ghost-light" href="{{ site.school.buttonLink | url('#kapcsolat') }}"{% if site.school.buttonLink and site.school.buttonLink[0] != '#' %} target="_blank" rel="noopener"{% endif %}>{{ site.school.button }}</a>
       </div>
       {% if site.workshop.show %}
       <div class="ws">
