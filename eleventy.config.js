@@ -89,6 +89,25 @@ module.exports = function (eleventyConfig) {
       .map((i) => ({ ...i, date: String(i.date).slice(0, 10) }))
       .sort((a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || "")));
   });
+  // Műsor: minden előadás (a lejártak is) hónapokba csoportosítva. Alapból az aktuális hónap,
+  // ha abban nincs előadás, a következő olyan hónap, amiben van; ha nincs ilyen, a legutolsó.
+  eleventyConfig.addFilter("showsByMonth", (items) => {
+    const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Budapest" }).format(new Date());
+    const curKey = today.slice(0, 7);
+    const list = (items || []).filter((i) => i && i.date).map((i) => ({ ...i, date: String(i.date).slice(0, 10) }))
+      .sort((a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || "")));
+    const months = [];
+    for (const it of list) {
+      const key = it.date.slice(0, 7);
+      let m = months.find((x) => x.key === key);
+      if (!m) { const [y, mo] = key.split("-").map(Number); m = { key, label: `${y}. ${HU_MONTHS[mo - 1]}`, items: [] }; months.push(m); }
+      it.past = it.date < today;
+      m.items.push(it);
+    }
+    const def = months.find((m) => m.key === curKey) || months.find((m) => m.key > curKey) || months[months.length - 1];
+    if (def) def.isDefault = true;
+    return months;
+  });
   eleventyConfig.addFilter("excerpt", (html) => {
     const t = String(html || "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
     return t.length > 170 ? t.slice(0, 170).replace(/\s+\S*$/, "") + "…" : t;

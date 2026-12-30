@@ -238,3 +238,11 @@ dialog.lightbox .prev{left:12px}dialog.lightbox .next{right:12px}
   .list li.has-img>.thumb{grid-row:1 / span 3}
   .list li.has-img>time{grid-column:2}
 }
+
+/* műsor hónapválasztó */
+.month-picker{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.month-picker button{font:inherit;font-size:15px;font-weight:600;padding:9px 16px;min-height:42px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.month-picker button[aria-selected=true]{background:var(--curtain);border-color:var(--curtain);color:var(--white)}
+.month-picker button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.show.past{opacity:.6}
+.show.past .show-info strong::after{content:" · lezajlott";font-weight:400;font-size:14px;color:var(--muted)}

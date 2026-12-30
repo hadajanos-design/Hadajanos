@@ -57,14 +57,19 @@
 
   const today = new Date(); today.setHours(0,0,0,0);
   const past = el => { const d = new Date(el.dataset.date + 'T00:00:00'); return d < today; };
-  document.querySelectorAll('.show[data-date]').forEach(li => { if (past(li)) li.remove(); });
-  document.querySelectorAll('.month').forEach(m => { if (!m.querySelector('.show')) m.remove(); });
-  document.querySelectorAll('.home-shows, .program').forEach(list => {
-    if (!list.querySelector('.show')) {
-      const sec = list.closest('#musor'); if (sec) sec.remove();
-      const e = document.querySelector('.empty-shows'); if (e) e.hidden = false;
-    }
-  });
+  document.querySelectorAll('.show[data-date]').forEach(li => li.classList.toggle('past', past(li)));
+  const tabs = [...document.querySelectorAll('.month-picker [data-month]')];
+  const panels = [...document.querySelectorAll('.program .month')];
+  const pick = key => {
+    tabs.forEach(t => t.setAttribute('aria-selected', String(t.dataset.month === key)));
+    panels.forEach(p => p.hidden = p.dataset.month !== key);
+  };
+  if (tabs.length) {
+    const d = new Date(); const cur = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+    const keys = tabs.map(t => t.dataset.month);
+    pick(keys.find(k => k === cur) || keys.find(k => k > cur) || keys[keys.length - 1]);
+    tabs.forEach(t => t.addEventListener('click', () => pick(t.dataset.month)));
+  }
   const box = document.getElementById('next-show');
   if (box) {
     const items = [...box.querySelectorAll('.next-item')];

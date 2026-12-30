@@ -9,17 +9,24 @@ permalink: /musor/
   </section>
   <section class="band">
     <div class="wrap">
-      {% set shows = musor.items | upcoming %}
-      <div class="program">
-        {% set month = "" %}
-        {% for s in shows %}
-          {% set m = s.date | huMonthYear %}
-          {% if m != month %}{% if month %}</ul></div>{% endif %}<div class="month"><h2>{{ m }}</h2><ul class="shows">{% set month = m %}{% endif %}
-          {% include "partials/show-row.njk" %}
-        {% endfor %}
-        {% if month %}</ul></div>{% endif %}
+      {% set months = musor.items | showsByMonth %}
+      {% if months.length %}
+      <div class="month-picker" role="tablist" aria-label="Hónap választása">
+        {% for m in months %}<button type="button" role="tab" data-month="{{ m.key }}" aria-selected="{{ 'true' if m.isDefault else 'false' }}">{{ m.label }}</button>{% endfor %}
       </div>
-      <p class="empty-shows"{% if shows.length %} hidden{% endif %}>Jelenleg nincs meghirdetett előadás. Nézz vissza később!</p>
+      <div class="program">
+        {% for m in months %}
+        <div class="month" data-month="{{ m.key }}" role="tabpanel"{% if not m.isDefault %} hidden{% endif %}>
+          <h2>{{ m.label }}</h2>
+          <ul class="shows">
+            {% for s in m.items %}{% include "partials/show-row.njk" %}{% endfor %}
+          </ul>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p>Jelenleg nincs meghirdetett előadás. Nézz vissza később!</p>
+      {% endif %}
     </div>
   </section>
 </main>

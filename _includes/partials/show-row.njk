@@ -1,4 +1,4 @@
-<li class="show" data-date="{{ s.date }}">
+<li class="show{% if s.past %} past{% endif %}" data-date="{{ s.date }}">
   <div class="show-date"><b>{{ s.date | huDay }}</b><span>{{ s.date | huMonthShort }}</span></div>
   <div class="show-info">
     <strong>{{ s.title }}</strong>

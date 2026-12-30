@@ -293,7 +293,7 @@ content:
   path: _data/musor.json
   fields:
   - name: items
-    label: Előadások (a sorrend mindegy, dátum szerint rendeződik; a lejártak maguktól eltűnnek)
+    label: Előadások (a sorrend mindegy, dátum szerint rendeződik; a lejártak megmaradnak, amíg nem törlöd őket)
     type: object
     list: true
     fields:
