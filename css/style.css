@@ -246,3 +246,20 @@ dialog.lightbox .prev{left:12px}dialog.lightbox .next{right:12px}
 .month-picker button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 .show.past{opacity:.6}
 .show.past .show-info strong::after{content:" · lezajlott";font-weight:400;font-size:14px;color:var(--muted)}
+
+/* életutam */
+.chapter-lead{font-size:clamp(18px,1.8vw,21px);font-style:italic;color:#f1d9dc;margin:10px 0 0}
+.chapter-nav{clear:both;display:flex;justify-content:space-between;gap:16px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+.chapter-nav a{display:flex;flex-direction:column;text-decoration:none;font-weight:700;font-size:17px;max-width:48%}
+.chapter-nav a span{font-weight:400;font-size:14px;color:var(--muted)}
+.chapter-nav .next{text-align:right;margin-left:auto}
+.timeline{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--curtain);max-width:760px}
+.timeline li{position:relative;margin:0 0 14px}
+.timeline li::before{content:"";position:absolute;left:-30px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--curtain);border:3px solid var(--paper)}
+.timeline a{display:flex;gap:16px;align-items:center;padding:12px 14px;border-radius:6px;text-decoration:none;background:light-dark(#fff,#251a1d);border:1px solid var(--line)}
+.timeline a:hover{border-color:var(--curtain)}
+.timeline img{width:84px;height:64px;object-fit:cover;border-radius:4px;flex:none}
+.timeline strong{display:block;font-size:18px}.timeline em{display:block;color:var(--muted);font-size:15px}
+.btn.ghost{background:transparent;color:var(--curtain);border:2px solid var(--curtain);margin-left:8px}
+:root[data-theme=dark] .btn.ghost{color:var(--sky);border-color:var(--sky)}
+.cv-story{margin-top:32px}.cv-story a{font-weight:700;color:var(--curtain)}

@@ -100,6 +100,43 @@ content:
     - name: details
       label: Megjegyzés
       type: string
+- name: eletut
+  label: 'Életutam (fejezetek: iskolák, színházak…)'
+  type: collection
+  path: eletut
+  format: yaml-frontmatter
+  filename: /{title}.md
+  view:
+    fields:
+    - title
+    - position
+    - hidden
+    primary: title
+    sort:
+    - position
+    - title
+    default:
+      sort: position
+      order: asc
+  fields:
+  - name: title
+    label: Fejezet címe (pl. Gimnázium)
+    type: string
+  - name: lead
+    label: Alcím / mottó (pl. „Nem voltam jó gyerek…”)
+    type: string
+  - name: position
+    label: 'Sorrend: 1 = első fejezet, 2 = második…'
+    type: number
+  - name: hidden
+    label: Elrejtve (amíg dolgozol rajta, ne jelenjen meg)
+    type: boolean
+  - name: image
+    label: Kép (nem kötelező)
+    type: image
+  - name: body
+    label: A fejezet szövege
+    type: rich-text
 - name: theatre
   label: Színház – bevezető és színházak
   type: file

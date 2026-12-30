@@ -1,0 +1,29 @@
+---
+layout: base.njk
+title: Életutam
+permalink: /eletutam/
+---
+<main id="top">
+  <section class="band page-hero">
+    <div class="wrap">
+      <p class="post-date"><a href="/#rolam">Rólam</a></p>
+      <h1>Életutam</h1>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      {% set chapters = collections.eletut | visibleChapters %}
+      {% if chapters.length %}
+      <ol class="timeline">
+        {% for c in chapters %}
+        <li><a href="{{ c.url }}">
+          {% if c.data.image %}<img src="{{ c.data.image | img(300) }}" alt="" loading="lazy">{% endif %}
+          <span><strong>{{ c.data.title }}</strong>{% if c.data.lead %}<em>{{ c.data.lead }}</em>{% endif %}</span>
+        </a></li>
+        {% endfor %}
+      </ol>
+      {% else %}<p>Hamarosan.</p>{% endif %}
+      <p style="margin-top:28px"><a class="btn" href="/oneletrajz/">Önéletrajz röviden</a></p>
+    </div>
+  </section>
+</main>

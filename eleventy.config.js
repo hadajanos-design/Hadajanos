@@ -73,6 +73,13 @@ module.exports = function (eleventyConfig) {
   const isoDate = (v) => (v instanceof Date && !isNaN(v) ? v.toISOString().slice(0, 10) : v);
   eleventyConfig.addFilter("itemData", (items) => (items || []).map((x) => ({ ...x.data, date: isoDate(x.data.date) })));
 
+  // Életutam: látható fejezetek sorrendben
+  eleventyConfig.addFilter("visibleChapters", (items) => {
+    const pos = (x) => { const n = parseInt(x.data.position, 10); return Number.isFinite(n) && n > 0 ? n : 9999; };
+    return (items || []).filter((x) => !x.data.hidden && x.url).sort((a, b) => pos(a) - pos(b));
+  });
+  eleventyConfig.addFilter("indexOfUrl", (items, url) => (items || []).findIndex((x) => x.url === url));
+
   eleventyConfig.addFilter("huDate", (d) =>
     new Intl.DateTimeFormat("hu-HU", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(d)));
   const HU_MONTHS = ["január","február","március","április","május","június","július","augusztus","szeptember","október","november","december"];

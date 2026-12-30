@@ -16,7 +16,7 @@
 <header>
   <nav class="nav" aria-label="Fő menü">
     <a class="logo" href="/">{{ site.hero.name }}</a>
-    <span class="drop"><a href="/#rolam">Rólam</a><span class="drop-menu"><a href="/#rolam">Bemutatkozás</a><a href="/oneletrajz/">Önéletrajz</a></span></span>
+    <span class="drop"><a href="/#rolam">Rólam</a><span class="drop-menu"><a href="/#rolam">Bemutatkozás</a><a href="/oneletrajz/">Önéletrajz</a>{% if collections.eletut | visibleChapters | length %}<a href="/eletutam/">Életutam</a>{% endif %}</span></span>
     <a href="/musor/">Műsor</a>
     <a href="/#szinhaz">Színház</a>
     <a href="/#szinkron">Szinkron</a>

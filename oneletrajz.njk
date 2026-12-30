@@ -34,6 +34,13 @@ permalink: /oneletrajz/
         {% endfor %}
       </ul>
       {% endif %}
+      {% set chapters = collections.eletut | visibleChapters %}
+      {% if chapters.length %}
+      <div class="cv-story">
+        <h2>Életutam történetekben</h2>
+        <p>{% for c in chapters %}<a href="{{ c.url }}">{{ c.data.title }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+      </div>
+      {% endif %}
       <a class="back" href="/#rolam">Vissza a főoldalra</a>
     </div>
   </section>

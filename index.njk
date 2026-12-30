@@ -87,6 +87,7 @@ layout: base.njk
         {% for p in site.about.paragraphs %}<p>{{ p }}</p>
         {% endfor %}
         <a class="btn" href="/oneletrajz/">Önéletrajz</a>
+        {% if collections.eletut | visibleChapters | length %}<a class="btn ghost" href="/eletutam/">Életutam</a>{% endif %}
       </div>
     </div>
   </section>
