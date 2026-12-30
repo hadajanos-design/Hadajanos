@@ -91,6 +91,8 @@ module.exports = function (eleventyConfig) {
     const u = String(url || "").trim().replace(/&amp;/g, "&");
     let m = u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
     if (m) return `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${m[1]}" title="Videó" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+    m = u.match(/tiktok\.com\/(?:@[^\/]+\/video|embed(?:\/v2)?|player\/v1)\/(\d+)/);
+    if (m) return `<div class="video vertical"><iframe src="https://www.tiktok.com/player/v1/${m[1]}?description=1" title="TikTok videó" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
     m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/);
     if (m) return `<div class="video"><iframe src="https://player.vimeo.com/video/${m[1]}" title="Videó" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>`;
     return "";
