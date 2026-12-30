@@ -77,6 +77,7 @@
     const next = items.find(i => !past(i));
     if (next) next.hidden = false; else box.remove();
   }
+  document.querySelectorAll('.now-text a, .prose a').forEach(a => { if (a.host && a.host !== location.host) { a.target = '_blank'; a.rel = 'noopener'; } });
   const lb = document.getElementById('lightbox');
   const shots = [...document.querySelectorAll('[data-full]')];
   let cur = 0;

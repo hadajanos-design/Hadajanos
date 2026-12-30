@@ -273,3 +273,4 @@ dialog.lightbox .prev{left:12px}dialog.lightbox .next{right:12px}
 .now-text p{margin:4px 0}.now-text a{color:#fff;text-decoration:underline}
 .now-link{display:inline-block;margin-top:8px;font-weight:700;color:var(--sky);text-decoration:none}
 .now-link:hover{text-decoration:underline}
+.now-text p{margin:2px 0}.now-text a{color:var(--sky);font-weight:700}

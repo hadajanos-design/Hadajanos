@@ -80,6 +80,9 @@ module.exports = function (eleventyConfig) {
   });
   eleventyConfig.addFilter("indexOfUrl", (items, url) => (items || []).findIndex((x) => x.url === url));
 
+  // Szövegszerkesztős mezők (JSON-ban Markdownként mentve) átalakítása: linkek, félkövér, sortörés
+  const md = require("markdown-it")({ html: true, breaks: true, linkify: true });
+  eleventyConfig.addFilter("md", (s) => md.render(String(s || "")));
   eleventyConfig.addFilter("nl2br", (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\n/g, "<br>"));
 
   eleventyConfig.addFilter("huDate", (d) =>

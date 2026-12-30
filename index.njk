@@ -12,7 +12,7 @@ layout: base.njk
         <div class="now">
           <span class="rec" aria-hidden="true"></span>
           <div class="now-body"><strong>{{ site.hero.now.title }}</strong>
-            {% set nt = site.hero.now.text or "" %}{% if "<" in nt %}<div class="now-text">{{ nt | safe }}</div>{% elif nt %}<div class="now-text">{{ nt | nl2br | safe }}</div>{% endif %}
+            {% set nt = site.hero.now.text or "" %}{% if nt %}<div class="now-text">{{ nt | md | safe }}</div>{% endif %}
             {% if site.hero.now.link %}<a class="now-link" href="{{ site.hero.now.link | url }}"{% if not (site.hero.now.link | url).startsWith("/") and not (site.hero.now.link | url).startsWith("#") %} target="_blank" rel="noopener"{% endif %}>{{ site.hero.now.linkLabel or "Részletek" }} ›</a>{% endif %}
           </div>
         </div>
