@@ -1,9 +1,8 @@
 ---
 title: Szinkronképzés
 lead: 2027 februártól újra kurzusokat indítunk
-image: ""
 applyLabel: Információk és jelentkezés
-applyLink: ""
+applyLink: https://hadartszinhaz.hu/hadart-szinkron-iskola-landing-page-2022/
 ---
 **Szinkron színész tanfolyamunkon 8-12 fős csoportokat indítunk.**
 
