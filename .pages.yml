@@ -27,8 +27,8 @@ content:
       label: Látszódjon
       type: boolean
     - name: title
-      label: Cím
-      type: string
+      label: Cím (félkövér; Enterrel új sor, linket a lánc ikonnal tehetsz bele)
+      type: rich-text
     - name: text
       label: Szöveg (linket a lánc ikonnal tehetsz bele)
       type: rich-text
@@ -38,6 +38,14 @@ content:
     - name: linkLabel
       label: Gomb felirata (pl. Jelentkezés, Részletek)
       type: string
+- name: notice
+  label: Fontos közlemény (sáv a Friss hírek fölött)
+  type: file
+  path: _data/site/notice.json
+  fields:
+  - name: text
+    label: Közlemény szövege – egy sorban jelenik meg; ha üres, a sáv nem látszik. Linket a lánc ikonnal tehetsz bele.
+    type: rich-text
 - name: about
   label: Rólam
   type: file

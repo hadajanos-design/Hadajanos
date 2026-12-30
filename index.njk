@@ -11,7 +11,7 @@ layout: base.njk
         {% if site.hero.now.show %}
         <div class="now">
           <span class="rec" aria-hidden="true"></span>
-          <div class="now-body"><strong>{{ site.hero.now.title }}</strong>
+          <div class="now-body"><div class="now-title">{{ site.hero.now.title | md | safe }}</div>
             {% set nt = site.hero.now.text or "" %}{% if nt %}<div class="now-text">{{ nt | md | safe }}</div>{% endif %}
             {% if site.hero.now.link %}<a class="now-link" href="{{ site.hero.now.link | url }}"{% if not (site.hero.now.link | url).startsWith("/") and not (site.hero.now.link | url).startsWith("#") %} target="_blank" rel="noopener"{% endif %}>{{ site.hero.now.linkLabel or "Részletek" }} ›</a>{% endif %}
           </div>
@@ -58,6 +58,11 @@ layout: base.njk
     <a href="#iskola"><h3>Szinkroniskola</h3><span>Hadart: képzések, workshopok</span></a>
   </nav>
 
+
+  {% set nt2 = (site.notice.text or "") | trim %}
+  {% if nt2 %}
+  <div class="notice" role="note"><div class="wrap">{{ nt2 | mdInline | safe }}</div></div>
+  {% endif %}
   {% set latest = collections.hirekSorted or [] %}
   {% if latest.length %}
   <section class="band latest" id="friss">
