@@ -268,3 +268,8 @@ dialog.lightbox .prev{left:12px}dialog.lightbox .next{right:12px}
 .btn.ghost-light:hover{background:rgba(255,255,255,.12)}
 .prose ol,.prose ul{padding-left:22px}.prose li{margin:6px 0}
 .prose a.btn{color:var(--white);text-decoration:none}
+
+.now-body{margin:0;font-size:16px}.now-body>strong{display:block;font-size:17px}
+.now-text p{margin:4px 0}.now-text a{color:#fff;text-decoration:underline}
+.now-link{display:inline-block;margin-top:8px;font-weight:700;color:var(--sky);text-decoration:none}
+.now-link:hover{text-decoration:underline}

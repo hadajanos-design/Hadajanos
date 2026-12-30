@@ -80,6 +80,8 @@ module.exports = function (eleventyConfig) {
   });
   eleventyConfig.addFilter("indexOfUrl", (items, url) => (items || []).findIndex((x) => x.url === url));
 
+  eleventyConfig.addFilter("nl2br", (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\n/g, "<br>"));
+
   eleventyConfig.addFilter("huDate", (d) =>
     new Intl.DateTimeFormat("hu-HU", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(d)));
   const HU_MONTHS = ["január","február","március","április","május","június","július","augusztus","szeptember","október","november","december"];

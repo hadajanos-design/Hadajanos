@@ -30,8 +30,14 @@ content:
       label: Cím
       type: string
     - name: text
-      label: Szöveg
-      type: text
+      label: Szöveg (linket a lánc ikonnal tehetsz bele)
+      type: rich-text
+    - name: link
+      label: Gomb linkje a doboz alján (pl. /szinkronkepzes/ vagy egy külső cím) – nem kötelező
+      type: string
+    - name: linkLabel
+      label: Gomb felirata (pl. Jelentkezés, Részletek)
+      type: string
 - name: about
   label: Rólam
   type: file
