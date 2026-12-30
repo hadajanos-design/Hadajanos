@@ -5,13 +5,13 @@ layout: base.njk
   <section class="hero">
     <div class="hero-grid">
       <div>
-        {% set parts = site.name.split(" ") %}
+        {% set parts = site.hero.name.split(" ") %}
         <h1 class="name">{{ parts[0] }}<br>{{ parts.slice(1).join(" ") }}</h1>
-        <p class="role">{{ site.role }}</p>
-        {% if site.now.show %}
+        <p class="role">{{ site.hero.role }}</p>
+        {% if site.hero.now.show %}
         <div class="now">
           <span class="rec" aria-hidden="true"></span>
-          <p><strong>{{ site.now.title }}</strong>{{ site.now.text }}</p>
+          <p><strong>{{ site.hero.now.title }}</strong>{{ site.hero.now.text }}</p>
         </div>
         {% endif %}
         {% set nextShows = musor.items | upcoming %}
@@ -40,7 +40,7 @@ layout: base.njk
           <polygon points="170,0 230,0 360,470 40,470" fill="url(#beam)"/>
           <ellipse cx="200" cy="470" rx="170" ry="26" fill="url(#pool)"/>
         </svg>
-        {% if site.portrait %}<img class="portrait" src="{{ site.portrait | img(900) }}" alt="{{ site.name }} portré">{% endif %}
+        {% if site.hero.portrait %}<img class="portrait" src="{{ site.hero.portrait | img(900) }}" alt="{{ site.hero.name }} portré">{% endif %}
       </div>
     </div>
   </section>
@@ -81,11 +81,12 @@ layout: base.njk
 
   <section class="band" id="rolam">
     <div class="wrap intro">
-      <div><h2>Rólam</h2>{% if site.about.photo %}<img class="about-photo" src="{{ site.about.photo | img(800) }}" alt="{{ site.name }}" loading="lazy">{% endif %}</div>
+      <div><h2>Rólam</h2>{% if site.about.photo %}<img class="about-photo" src="{{ site.about.photo | img(800) }}" alt="{{ site.hero.name }}" loading="lazy">{% endif %}</div>
       <div>
         <p class="lead">{{ site.about.lead }}</p>
         {% for p in site.about.paragraphs %}<p>{{ p }}</p>
         {% endfor %}
+        <a class="btn" href="/oneletrajz/">Önéletrajz</a>
       </div>
     </div>
   </section>
@@ -95,12 +96,12 @@ layout: base.njk
       <div><h2>Színház</h2><p>{{ site.theatre.intro }}</p></div>
       <div class="theatres">
         {% for g in site.theatre.theatres %}
-        {% set shows = site.theatre.items | inTheatre(g.name) %}
+        {% set shows = collections.eloadasok | sortByPosition | itemData | inTheatre(g.name) %}
         {% if shows.length %}
         <div class="theatre">
           <h3>{% if g.link %}<a href="{{ g.link | url }}" target="_blank" rel="noopener">{{ g.name }}</a>{% else %}{{ g.name }}{% endif %}</h3>
           <ul class="list">
-            {% for i in shows %}<li{% if i.image %} class="has-img"{% endif %}>{% if i.image %}<img class="thumb" src="{{ i.image | img(300) }}" alt="" loading="lazy">{% endif %}<b>{{ i.title }}</b><time>{{ i.year }}</time><span>{{ i.details }}</span></li>
+            {% for i in shows %}<li{% if i.image %} class="has-img"{% endif %}>{% if i.image %}<img class="thumb" src="{{ i.image | img(300) }}" alt="" loading="lazy">{% endif %}<b>{{ i.title }}</b>{% if i.year and i.year.length <= 16 %}<time>{{ i.year }}</time>{% endif %}<span>{% if i.year and i.year.length > 16 %}<em class="hl">{{ i.year }}</em> {% endif %}{{ i.details }}</span></li>
             {% endfor %}
           </ul>
         </div>
@@ -114,7 +115,7 @@ layout: base.njk
     <div class="wrap split">
       <div><h2>Szinkron</h2><p>{{ site.dubbing.intro }}</p></div>
       <ul class="list">
-        {% for i in site.dubbing.items %}<li><b>{{ i.title }}</b><time>{{ i.year }}</time><span>{{ i.details }}</span></li>
+        {% for i in collections.szinkronok | sortByPosition | itemData %}<li{% if i.image %} class="has-img"{% endif %}>{% if i.image %}<img class="thumb" src="{{ i.image | img(300) }}" alt="" loading="lazy">{% endif %}<b>{{ i.title }}</b>{% if i.year and i.year.length <= 16 %}<time>{{ i.year }}</time>{% endif %}<span>{% if i.year and i.year.length > 16 %}<em class="hl">{{ i.year }}</em> {% endif %}{{ i.details }}</span></li>
         {% endfor %}
       </ul>
     </div>

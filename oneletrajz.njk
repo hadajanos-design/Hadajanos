@@ -1,0 +1,40 @@
+---
+layout: base.njk
+title: Önéletrajz
+permalink: /oneletrajz/
+---
+<main id="top">
+  <section class="band page-hero">
+    <div class="wrap">
+      <p class="post-date"><a href="/#rolam">Rólam</a></p>
+      <h1>Önéletrajz</h1>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap cv">
+      {% if site.cv.intro %}<p class="lead">{{ site.cv.intro }}</p>{% endif %}
+      {% if site.cv.education and site.cv.education.length %}
+      <h2>Tanulmányok</h2>
+      <ul class="cv-list">
+        {% for e in site.cv.education %}<li><span class="cv-years">{{ e.years }}</span><div><strong>{{ e.school }}</strong>{% if e.details %}<span>{{ e.details }}</span>{% endif %}</div></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      {% if site.cv.career and site.cv.career.length %}
+      <h2>Pályám</h2>
+      <ul class="cv-list">
+        {% for e in site.cv.career %}<li><span class="cv-years">{{ e.years }}</span><div><strong>{{ e.place }}</strong>{% if e.details %}<span>{{ e.details }}</span>{% endif %}</div></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      {% if site.cv.extra and site.cv.extra.length %}
+      <h2>{{ site.cv.extraTitle or "Díjak és elismerések" }}</h2>
+      <ul class="cv-list">
+        {% for e in site.cv.extra %}<li><span class="cv-years">{{ e.years }}</span><div><strong>{{ e.title }}</strong>{% if e.details %}<span>{{ e.details }}</span>{% endif %}</div></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      <a class="back" href="/#rolam">Vissza a főoldalra</a>
+    </div>
+  </section>
+</main>

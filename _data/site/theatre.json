@@ -1,0 +1,15 @@
+{
+  "intro": "Előadások, amelyekben játszom vagy amelyeket rendeztem.",
+  "theatres": [
+    {
+      "name": "Hadart Színház",
+      "link": "www.hadartszinhaz.hu"
+    },
+    {
+      "name": "Újszínház"
+    },
+    {
+      "name": "Egyéb"
+    }
+  ]
+}

@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if title %}{{ title }} | {% endif %}{{ site.name }}</title>
-<meta name="description" content="{{ site.name }} színész és rendező. Színház, szinkron, televízió és a Hadart szinkroniskola.">
+<title>{% if title %}{{ title }} | {% endif %}{{ site.hero.name }}</title>
+<meta name="description" content="{{ site.hero.name }} színész és rendező. Színház, szinkron, televízió és a Hadart szinkroniskola.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;800;900&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
-{% if site.hidden %}<meta name="robots" content="noindex, nofollow">{% endif %}
+{% if site.hero.hidden %}<meta name="robots" content="noindex, nofollow">{% endif %}
 <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
 
 <header>
   <nav class="nav" aria-label="Fő menü">
-    <a class="logo" href="/">{{ site.name }}</a>
-    <a href="/#rolam">Rólam</a>
+    <a class="logo" href="/">{{ site.hero.name }}</a>
+    <span class="drop"><a href="/#rolam">Rólam</a><span class="drop-menu"><a href="/#rolam">Bemutatkozás</a><a href="/oneletrajz/">Önéletrajz</a></span></span>
     <a href="/musor/">Műsor</a>
     <a href="/#szinhaz">Színház</a>
     <a href="/#szinkron">Szinkron</a>
@@ -31,7 +31,7 @@
 
 {{ content | safe }}
 
-<footer><div class="wrap foot">{% set socialClass = "" %}{% include "partials/social.njk" %}<span>© {{ "now" | year }} {{ site.name }}, hadajanos.hu</span></div></footer>
+<footer><div class="wrap foot">{% set socialClass = "" %}{% include "partials/social.njk" %}<span>© {{ "now" | year }} {{ site.hero.name }}, hadajanos.hu</span></div></footer>
 
 <dialog class="lightbox" id="lightbox"><button class="close" aria-label="Bezárás">×</button><button class="lb-nav prev" aria-label="Előző kép">‹</button><button class="lb-nav next" aria-label="Következő kép">›</button><img alt=""><p></p></dialog>
 

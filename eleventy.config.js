@@ -65,6 +65,13 @@ module.exports = function (eleventyConfig) {
     return groups;
   });
 
+  // Egyenként szerkesztett tételek (előadások, szinkronszerepek): "Sorrend" szám szerint, üres = a végére
+  eleventyConfig.addFilter("sortByPosition", (items) => {
+    const pos = (x) => { const n = parseInt(x.data.position, 10); return Number.isFinite(n) && n > 0 ? n : 9999; };
+    return (items || []).slice().sort((a, b) => pos(a) - pos(b) || String(a.data.title).localeCompare(String(b.data.title), "hu"));
+  });
+  eleventyConfig.addFilter("itemData", (items) => (items || []).map((x) => x.data));
+
   eleventyConfig.addFilter("huDate", (d) =>
     new Intl.DateTimeFormat("hu-HU", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(d)));
   const HU_MONTHS = ["január","február","március","április","május","június","július","augusztus","szeptember","október","november","december"];
