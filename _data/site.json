@@ -125,5 +125,8 @@
   "contact": {
     "intro": "Szereplési felkérés, rendezés, szinkron vagy jelentkezés a szinkroniskolába:",
     "email": "info@hadajanos.hu"
+  },
+  "social": {
+    "facebook": "https://www.facebook.com/janos.hada"
   }
 }
