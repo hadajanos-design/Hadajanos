@@ -1,7 +1,7 @@
 ---
 title: Februárban új kurzust indítok
 date: 2026-12-23
-position: 3
+position: 1
 image: /img/Stúdió háttér.png
 lead: |
   Február elején egy új csoport indul. JELENTKEZZ
