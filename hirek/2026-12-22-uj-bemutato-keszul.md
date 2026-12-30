@@ -1,7 +1,7 @@
 ---
 title: Új bemutató készül
 date: 2026-12-22
-position: 2
+position: 3
 image: /img/_Y3A9183-K-1.jpg
 lead: |-
   ELSODORT FALU
