@@ -155,6 +155,19 @@ content:
     name: position
     label: 'Sorrend: 1 = első, 2 = második… Ha üres, a végére kerül.'
     type: number
+  view:
+    fields:
+    - title
+    - position
+    - details
+    primary: title
+    sort:
+    - position
+    - title
+    default:
+      sort: position
+      order: asc
+  filename: /{title}.md
 - name: dubbing
   label: Szinkron – bevezető
   type: file
@@ -178,6 +191,18 @@ content:
     type: text
   - *id002
   - *id003
+  view:
+    fields:
+    - title
+    - position
+    primary: title
+    sort:
+    - position
+    - title
+    default:
+      sort: position
+      order: asc
+  filename: /{title}.md
 - name: screen
   label: Képernyő
   type: file
@@ -289,32 +314,42 @@ content:
     type: string
 - name: musor
   label: Műsor
-  type: file
-  path: _data/musor.json
-  fields:
-  - name: items
-    label: Előadások (a sorrend mindegy, dátum szerint rendeződik; a lejártak megmaradnak, amíg nem törlöd őket)
-    type: object
-    list: true
+  type: collection
+  path: musor-tetelek
+  format: yaml-frontmatter
+  filename: /{date}-{title}.md
+  view:
     fields:
-    - name: date
-      label: Dátum
-      type: date
-    - name: time
-      label: Kezdés (pl. 19:00)
-      type: string
-    - name: title
-      label: Előadás címe
-      type: string
-    - name: place
-      label: Helyszín (színház, város)
-      type: string
-    - name: note
-      label: Megjegyzés (pl. bemutató, szerep) – nem kötelező
-      type: string
-    - name: link
-      label: Jegyvásárlás linkje – nem kötelező
-      type: string
+    - date
+    - time
+    - title
+    - place
+    primary: title
+    sort:
+    - date
+    - title
+    default:
+      sort: date
+      order: desc
+  fields:
+  - name: date
+    label: Dátum
+    type: date
+  - name: time
+    label: Kezdés (pl. 19:00)
+    type: string
+  - name: title
+    label: Előadás címe
+    type: string
+  - name: place
+    label: Helyszín (színház, város)
+    type: string
+  - name: note
+    label: Megjegyzés (pl. bemutató, szerep) – nem kötelező
+    type: string
+  - name: link
+    label: Jegyvásárlás linkje – nem kötelező
+    type: string
 - name: hirek
   label: Hírek
   type: collection
@@ -339,6 +374,19 @@ content:
   - name: body
     label: A cikk szövege
     type: rich-text
+  view:
+    fields:
+    - title
+    - date
+    - position
+    primary: title
+    sort:
+    - date
+    - title
+    - position
+    default:
+      sort: date
+      order: desc
 - name: galeria
   label: Galéria (albumok)
   type: collection
@@ -376,6 +424,20 @@ content:
     - name: caption
       label: Képaláírás
       type: string
+  view:
+    fields:
+    - title
+    - category
+    - position
+    primary: title
+    sort:
+    - position
+    - title
+    - category
+    default:
+      sort: position
+      order: asc
+  filename: /{title}.md
 - name: oldalak
   label: Saját oldalak
   type: collection

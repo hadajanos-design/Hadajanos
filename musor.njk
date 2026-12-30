@@ -9,7 +9,7 @@ permalink: /musor/
   </section>
   <section class="band">
     <div class="wrap">
-      {% set months = musor.items | showsByMonth %}
+      {% set months = (collections.musorTetelek | itemData) | showsByMonth %}
       {% if months.length %}
       <div class="month-picker" role="tablist" aria-label="Hónap választása">
         {% for m in months %}<button type="button" role="tab" data-month="{{ m.key }}" aria-selected="{{ 'true' if m.isDefault else 'false' }}">{{ m.label }}</button>{% endfor %}

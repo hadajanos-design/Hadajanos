@@ -14,7 +14,7 @@ layout: base.njk
           <p><strong>{{ site.hero.now.title }}</strong>{{ site.hero.now.text }}</p>
         </div>
         {% endif %}
-        {% set nextShows = musor.items | upcoming %}
+        {% set nextShows = (collections.musorTetelek | itemData) | upcoming %}
         {% if nextShows.length %}
         <div class="now next" id="next-show">
           <span class="cal" aria-hidden="true"></span>
