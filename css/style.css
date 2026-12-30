@@ -227,3 +227,14 @@ dialog.lightbox .prev{left:12px}dialog.lightbox .next{right:12px}
 .list li.has-img>.thumb{grid-column:1;grid-row:1 / span 2}
 .list li.has-img>b,.list li.has-img>span{grid-column:2}
 .list li.has-img>time{grid-column:3}
+/* telefonon: egy oszlop, az év a cím alá kerül */
+@media(max-width:600px){
+  .list li{grid-template-columns:minmax(0,1fr);gap:3px}
+  .list li>b{grid-row:1}
+  .list li>time{grid-column:1;grid-row:2;font-size:15px;font-family:Figtree,system-ui,sans-serif;font-weight:700;color:var(--curtain);white-space:normal;align-self:start}
+  :root[data-theme=dark] .list li>time{color:var(--sky)}
+  .list li>span{grid-row:3}
+  .list li.has-img{grid-template-columns:64px minmax(0,1fr)}
+  .list li.has-img>.thumb{grid-row:1 / span 3}
+  .list li.has-img>time{grid-column:2}
+}
