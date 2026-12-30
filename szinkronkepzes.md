@@ -1,6 +1,7 @@
 ---
 title: Szinkronképzés
 lead: 2027 februártól újra kurzusokat indítunk
+video: https://www.tiktok.com/@hadajani/video/7720676932110568726?is_from_webapp=1&sender_device=pc&web_id=7610541064256112150
 applyLabel: Információk és jelentkezés
 applyLink: https://hadartszinhaz.hu/hadart-szinkron-iskola-landing-page-2022/
 ---
