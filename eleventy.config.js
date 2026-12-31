@@ -93,6 +93,12 @@ module.exports = function (eleventyConfig) {
     if (m) return `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${m[1]}" title="Videó" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
     m = u.match(/tiktok\.com\/(?:@[^\/]+\/video|embed(?:\/v2)?|player\/v1)\/(\d+)/);
     if (m) return `<div class="video vertical"><iframe src="https://www.tiktok.com/player/v1/${m[1]}?description=1" title="TikTok videó" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
+    m = u.match(/instagram\.com\/(?:[^\/]+\/)?(p|reel|reels|tv)\/([A-Za-z0-9_-]+)/);
+    if (m) return `<div class="video insta"><iframe src="https://www.instagram.com/${m[1] === "reels" ? "reel" : m[1]}/${m[2]}/embed" title="Instagram videó" loading="lazy" allow="encrypted-media; fullscreen" allowfullscreen scrolling="no"></iframe></div>`;
+    if (/(facebook\.com\/.+\/videos\/|facebook\.com\/(?:watch|reel|share\/[rv])|fb\.watch\/)/.test(u)) {
+      const vertical = /\/reel\/|\/share\/r\//.test(u);
+      return `<div class="video${vertical ? " vertical" : ""}"><iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(u)}&show_text=false" title="Facebook videó" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share; fullscreen" allowfullscreen scrolling="no"></iframe></div>`;
+    }
     m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/);
     if (m) return `<div class="video"><iframe src="https://player.vimeo.com/video/${m[1]}" title="Videó" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>`;
     return "";

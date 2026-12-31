@@ -149,7 +149,7 @@ content:
     label: Kép (nem kötelező)
     type: image
   - name: video
-    label: Videó (YouTube, Vimeo vagy TikTok link) – nem kötelező
+    label: Videó (YouTube, Vimeo, TikTok, Facebook vagy Instagram link) – nem kötelező
     type: string
   - name: body
     label: A fejezet szövege
@@ -321,7 +321,7 @@ content:
     label: Kép
     type: image
   - name: video
-    label: Videó (YouTube, Vimeo vagy TikTok link) – nem kötelező
+    label: Videó (YouTube, Vimeo, TikTok, Facebook vagy Instagram link) – nem kötelező
     type: string
   - name: applyLabel
     label: Jelentkezés gomb felirata
@@ -450,7 +450,7 @@ content:
     label: Kép
     type: image
   - name: video
-    label: Videó (YouTube, Vimeo vagy TikTok link) – nem kötelező
+    label: Videó (YouTube, Vimeo, TikTok, Facebook vagy Instagram link) – nem kötelező
     type: string
   - name: lead
     label: Rövid bevezető a listában (ha üres, a szöveg elejéből készül)
@@ -493,7 +493,7 @@ content:
     label: Rövid leírás (nem kötelező)
     type: text
   - name: videos
-    label: Videók (YouTube, Vimeo vagy TikTok linkek) – nem kötelező
+    label: Videók (YouTube, Vimeo, TikTok, Facebook vagy Instagram linkek) – nem kötelező
     type: string
     list: true
   - name: photos
@@ -542,7 +542,7 @@ content:
     label: Fő kép (nem kötelező)
     type: image
   - name: video
-    label: Videó (YouTube, Vimeo vagy TikTok link) – nem kötelező
+    label: Videó (YouTube, Vimeo, TikTok, Facebook vagy Instagram link) – nem kötelező
     type: string
   - name: body
     label: Szöveg

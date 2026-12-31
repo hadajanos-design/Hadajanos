@@ -285,3 +285,4 @@ dialog.lightbox .prev{left:12px}dialog.lightbox .next{right:12px}
 .notice .wrap{max-width:1240px;margin:0 auto}
 .notice a{color:#5c0e1c;text-decoration:underline;font-weight:800}
 .video.vertical{aspect-ratio:9/16;max-width:340px}
+.video.insta{aspect-ratio:auto;height:620px;max-width:400px;background:#fff}
