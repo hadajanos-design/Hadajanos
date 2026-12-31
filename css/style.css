@@ -286,3 +286,14 @@ dialog.lightbox .prev{left:12px}dialog.lightbox .next{right:12px}
 .notice a{color:#5c0e1c;text-decoration:underline;font-weight:800}
 .video.vertical{aspect-ratio:9/16;max-width:340px}
 .video.insta{aspect-ratio:auto;height:620px;max-width:400px;background:#fff}
+
+/* videó a szöveg mellett, bal oldalon (széles képernyőn) */
+.with-media{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.side-media .video{margin-top:0}
+@media(min-width:900px){
+  .with-media{grid-template-columns:minmax(280px,420px) minmax(0,720px);gap:48px;align-items:start;justify-content:center}
+  .side-media{position:sticky;top:90px}
+  .side-media .video{max-width:none}
+  .side-media .video.vertical{max-width:360px}
+}
+@media(max-width:899px){.side-media .video.vertical{max-width:300px;margin-left:auto;margin-right:auto}}

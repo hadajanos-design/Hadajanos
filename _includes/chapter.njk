@@ -12,14 +12,16 @@ layout: base.njk
     </div>
   </section>
   <section class="band">
-    <div class="wrap prose">
+    <div class="wrap{% if video %} with-media{% endif %}">
+      {% if video %}<aside class="side-media">{{ video | embed | safe }}</aside>{% endif %}
+      <div class="prose">
       {% if image %}<img class="page-img" src="{{ image | img(1000) }}" alt="{{ title }}">{% endif %}
-      {% if video %}{{ video | embed | safe }}{% endif %}
       {{ content | safe }}
       <nav class="chapter-nav" aria-label="Fejezetek">
         {% if idx > 0 %}{% set p = chapters[idx - 1] %}<a class="prev" href="{{ p.url }}"><span>Előző</span>{{ p.data.title }}</a>{% else %}<span></span>{% endif %}
         {% if idx >= 0 and idx < chapters.length - 1 %}{% set n = chapters[idx + 1] %}<a class="next" href="{{ n.url }}"><span>Következő</span>{{ n.data.title }}</a>{% endif %}
       </nav>
+      </div>
     </div>
   </section>
 </main>

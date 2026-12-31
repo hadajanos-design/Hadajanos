@@ -6,11 +6,13 @@ layout: base.njk
     <div class="wrap"><h1>{{ title }}</h1></div>
   </section>
   <section class="band">
-    <div class="wrap prose">
+    <div class="wrap{% if video %} with-media{% endif %}">
+      {% if video %}<aside class="side-media">{{ video | embed | safe }}</aside>{% endif %}
+      <div class="prose">
       {% if image %}<img class="page-img" src="{{ image | img(1400) }}" alt="{{ title }}">{% endif %}
-      {% if video %}{{ video | embed | safe }}{% endif %}
       {{ content | safe }}
       <a class="back" href="/">Vissza a főoldalra</a>
+      </div>
     </div>
   </section>
 </main>

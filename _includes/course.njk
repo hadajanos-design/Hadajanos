@@ -10,14 +10,16 @@ layout: base.njk
     </div>
   </section>
   <section class="band">
-    <div class="wrap prose">
+    <div class="wrap{% if video %} with-media{% endif %}">
+      {% if video %}<aside class="side-media">{{ video | embed | safe }}</aside>{% endif %}
+      <div class="prose">
       {% if image %}<img class="page-img" src="{{ image | img(1000) }}" alt="{{ title }}">{% endif %}
-      {% if video %}{{ video | embed | safe }}{% endif %}
       {% if applyLink %}<p><a class="btn" href="{{ applyLink | url }}" target="_blank" rel="noopener">{{ applyLabel or "Információk és jelentkezés" }}</a></p>{% endif %}
       {{ content | safe }}
       {% if applyLink %}<p style="margin-top:24px"><a class="btn" href="{{ applyLink | url }}" target="_blank" rel="noopener">{{ applyLabel or "Információk és jelentkezés" }}</a></p>
       {% else %}<p style="margin-top:24px"><a class="btn" href="/#kapcsolat">Kapcsolat</a></p>{% endif %}
       <a class="back" href="/#iskola">Vissza a főoldalra</a>
+      </div>
     </div>
   </section>
 </main>
