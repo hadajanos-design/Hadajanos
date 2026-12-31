@@ -3,6 +3,7 @@ title: SZINKRON WORKSHOP
 date: 2026-12-30
 position: 2
 image: /img/Beszédóra a szinkronban.webp
+video: https://www.tiktok.com/@hadajani/video/7720676932110568726?is_from_webapp=1&sender_device=pc&web_id=7610541064256112150
 lead: A következő workshopunk 2027. Február 13. Szombat 10-16 óráig
 ---
 Mivel a Január 9-i workshop nagyon gyorsan betelt, felhívnám a figyelmet a következő alkalomra.
